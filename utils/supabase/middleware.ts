@@ -37,8 +37,11 @@ export async function updateSession(request: NextRequest) {
   // PROTECTED ROUTES LOGIC
   // If user is NOT logged in and tries to access /admin pages
   if (request.nextUrl.pathname.startsWith('/admin') && !user) {
-     // Allow access to login page
-     if (request.nextUrl.pathname.includes('/login')) {
+     // Allow access to login and forgot-password pages
+     if (
+       request.nextUrl.pathname.includes('/login') ||
+       request.nextUrl.pathname.includes('/forgot-password')
+     ) {
          return supabaseResponse
      }
      // Redirect everyone else to login

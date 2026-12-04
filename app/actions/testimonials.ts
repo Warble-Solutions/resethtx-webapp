@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { createPublicClient } from '@/utils/supabase/public'
 import { revalidatePath } from 'next/cache'
 
 // Task 1: Submit Review
@@ -35,7 +36,7 @@ export async function submitReview(data: { name: string; rating: number; message
 
 export async function getApprovedTestimonials() {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
 
         const { data, error } = await supabase
             .from('testimonials')

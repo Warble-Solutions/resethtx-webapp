@@ -1,6 +1,15 @@
+import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { finalizeGeneralReservation } from '@/app/actions/reservations'
 import Link from 'next/link'
+
+export const metadata: Metadata = {
+    title: 'Booking Confirmation',
+    robots: {
+        index: false,
+        follow: false,
+    },
+}
 
 interface PageProps {
     searchParams: Promise<{ payment_intent?: string; payment_intent_client_secret?: string; redirect_status?: string }>

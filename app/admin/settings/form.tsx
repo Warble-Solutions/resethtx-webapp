@@ -84,15 +84,15 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Set
                         </div>
                         <div>
                             <label className="block text-xs font-bold text-slate-400 mb-1">Wed - Thu</label>
-                            <input name="hours_wed_thu" defaultValue={initialSettings?.hours_wed_thu} placeholder="e.g. 4pm - 2am" className="w-full bg-slate-900 border border-slate-700 p-3 rounded-lg text-white focus:border-[#D4AF37] outline-none" />
+                            <input name="hours_wed_thu" defaultValue={initialSettings?.hours_wed_thu} placeholder="e.g. 4pm - 12am 4pm - 2am" className="w-full bg-slate-900 border border-slate-700 p-3 rounded-lg text-white focus:border-[#D4AF37] outline-none" />
                         </div>
                         <div>
                             <label className="block text-xs font-bold text-slate-400 mb-1">Fri - Sat</label>
-                            <input name="hours_fri_sat" defaultValue={initialSettings?.hours_fri_sat} placeholder="e.g. 4pm - 3am" className="w-full bg-slate-900 border border-slate-700 p-3 rounded-lg text-white focus:border-[#D4AF37] outline-none" />
+                            <input name="hours_fri_sat" defaultValue={initialSettings?.hours_fri_sat} placeholder="e.g. 4pm - 2am" className="w-full bg-slate-900 border border-slate-700 p-3 rounded-lg text-white focus:border-[#D4AF37] outline-none" />
                         </div>
                         <div>
                             <label className="block text-xs font-bold text-slate-400 mb-1">Sunday</label>
-                            <input name="hours_sun" defaultValue={initialSettings?.hours_sun} placeholder="e.g. 3pm - 12am" className="w-full bg-slate-900 border border-slate-700 p-3 rounded-lg text-white focus:border-[#D4AF37] outline-none" />
+                            <input name="hours_sun" defaultValue={initialSettings?.hours_sun} placeholder="e.g. 3pm - 10pm" className="w-full bg-slate-900 border border-slate-700 p-3 rounded-lg text-white focus:border-[#D4AF37] outline-none" />
                         </div>
                     </div>
 

@@ -6,43 +6,33 @@ import Image from 'next/image'
 import EventModal from './EventModal'
 import { formatEventTime } from '../utils/format'
 
-// 1. Define the Interface
-interface Event {
+export interface UpcomingEventItem {
   id: string
   title: string
   date: string
   time: string | null
   end_time?: string | null
   image_url: string | null
-  tickets: number
+  featured_image_url?: string | null
+  description?: string | null
+  tickets?: number
+  ticket_price?: number
+  price?: number
   category?: string
   is_sold_out?: boolean
-  // Allow flexible props since we pass full event object to modal
-  [key: string]: any
+  is_external_event?: boolean
+  external_url?: string
 }
 
-const getMonth = (dateString: string) => {
-  const date = new Date(dateString)
-  return date.toLocaleString('default', { month: 'short' }).toUpperCase()
-}
-
-const getDay = (dateString: string) => {
-  const date = new Date(dateString)
-  return date.getDate()
-}
-
-// 3. Component
-export default function UpcomingEventsSection({ events }: { events: Event[] }) {
-  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
+export default function UpcomingEventsSection({ events }: { events: UpcomingEventItem[] }) {
+  const [selectedEvent, setSelectedEvent] = useState<UpcomingEventItem | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // Display only first 4 events
   const featuredEvents = events ? events.slice(0, 4) : []
 
   return (
     <section className="bg-black py-24 px-6">
       <div className="max-w-7xl mx-auto">
-
         {/* HEADER */}
         <div className="flex justify-between items-end mb-12">
           <h2 className="font-heading text-5xl md:text-6xl text-white font-bold uppercase tracking-tight leading-none">
@@ -60,8 +50,14 @@ export default function UpcomingEventsSection({ events }: { events: Event[] }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {featuredEvents.length > 0 ? (
             featuredEvents.map((event) => {
-              const dateObj = new Date(event.date)
-              const dateStr = dateObj.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" })
+              const dateStr = new Date(
+                `${String(event.date).slice(0, 10)}T12:00:00Z`
+              ).toLocaleDateString('en-US', {
+                month: '2-digit',
+                day: '2-digit',
+                year: 'numeric',
+                timeZone: 'America/Chicago',
+              })
 
               return (
                 <div
@@ -72,13 +68,14 @@ export default function UpcomingEventsSection({ events }: { events: Event[] }) {
                   }}
                   className="group relative flex flex-col bg-[#1e293b] rounded-xl overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
                 >
-                  {/* 1. IMAGE SECTION (Top Half) */}
+                  {/* 1. IMAGE SECTION */}
                   <div className="relative aspect-square w-full overflow-hidden">
                     {event.image_url ? (
                       <Image
                         src={event.image_url}
-                        alt={event.title}
+                        alt={`${event.title} at Reset HTX in Midtown Houston`}
                         fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                     ) : (
@@ -102,45 +99,53 @@ export default function UpcomingEventsSection({ events }: { events: Event[] }) {
                     </div>
                   </div>
 
-                  {/* 2. CONTENT SECTION (Bottom Half) */}
-                  <div className="flex flex-col flex-grow p-6">
-
-                    {/* Date Line */}
+                  {/* 2. CONTENT SECTION */}
+                  <div className="flex flex-col grow p-6">
                     <div className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-widest mb-2 font-sans">
                       {dateStr} • {formatEventTime(event.time, event.end_time)}
                     </div>
 
-                    {/* Title */}
                     <h3 className="text-2xl font-heading font-extrabold text-white uppercase leading-tight mb-3 line-clamp-2">
-                      {event.title}
+                      <Link
+                        href={`/events/${event.id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="hover:text-[#D4AF37] transition-colors"
+                      >
+                        {event.title}
+                      </Link>
                     </h3>
 
-                    {/* Description */}
                     {event.description && (
                       <p className="text-zinc-400 text-sm leading-relaxed line-clamp-2 font-sans mb-6">
                         {event.description}
                       </p>
                     )}
 
-                    {/* Spacer to push footer down */}
-                    <div className="flex-grow" />
+                    <div className="grow" />
 
-                    {/* Footer Row */}
                     <div className="border-t border-white/10 pt-4 flex justify-between items-center mt-2 group-hover:border-[#D4AF37]/30 transition-colors">
                       <span className="text-white font-bold font-sans text-lg">
-                        {(event.ticket_price === 0 || event.ticket_price === null) ? 'Free' : `$${event.ticket_price}`}
+                        {event.ticket_price === 0 || event.ticket_price == null
+                          ? 'Free'
+                          : `$${event.ticket_price}`}
                       </span>
-                      <span className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-widest font-sans group-hover:text-white transition-colors">
+                      <Link
+                        href={`/events/${event.id}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[#D4AF37] text-[10px] font-bold uppercase tracking-widest font-sans hover:text-white transition-colors"
+                      >
                         DETAILS -&gt;
-                      </span>
+                      </Link>
                     </div>
                   </div>
                 </div>
               )
             })
           ) : (
-            <div className="col-span-3 text-center py-20 bg-[#1e293b] rounded-xl border border-white/5">
-              <p className="text-slate-400 font-sans tracking-widest text-sm uppercase">No upcoming events found.</p>
+            <div className="col-span-full text-center py-20 bg-[#1e293b] rounded-xl border border-white/5">
+              <p className="text-slate-400 font-sans tracking-widest text-sm uppercase">
+                New dates are being added soon. Check back shortly.
+              </p>
             </div>
           )}
         </div>
@@ -160,7 +165,6 @@ export default function UpcomingEventsSection({ events }: { events: Event[] }) {
           onClose={() => setIsModalOpen(false)}
           event={selectedEvent}
         />
-
       </div>
     </section>
   )

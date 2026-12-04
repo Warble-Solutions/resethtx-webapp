@@ -1,43 +1,75 @@
+import type { Metadata } from 'next'
+import JsonLd from '@/app/components/JsonLd'
+import { getBreadcrumbSchema } from '@/lib/schemas'
+import { buildPageMetadata } from '@/lib/metadata'
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Terms & Conditions',
+  description:
+    'Read the guest terms for Reset HTX in Midtown Houston, including ticket and VIP table policies, 21+ physical ID entry rules, and house dress code.',
+  path: '/terms',
+})
+
 export default function TermsPage() {
-    return (
-        <div className="min-h-screen bg-black text-white">
-            {/* Main Container with Top Padding for Navbar */}
-            <div className="max-w-4xl mx-auto px-6 pt-32 pb-20">
-
-                {/* Header Section */}
-                <div className="mb-12 text-center">
-                    <h1 className="text-4xl md:text-5xl font-bold text-[#D4AF37] mb-4 font-serif">Terms & Conditions</h1>
-                    <p className="text-zinc-500">Last Updated: {new Date().getFullYear()}</p>
-                </div>
-                {/* Content Card */}
-                <div className="bg-zinc-900/30 border border-zinc-800 p-8 md:p-12 rounded-lg shadow-2xl space-y-10 text-zinc-300 leading-relaxed">
-
-                    <section>
-                        <h2 className="text-xl font-bold text-white mb-3">1. Ticket Sales & Refunds</h2>
-                        <p>All ticket sales and table reservations are final. We do not offer refunds or exchanges unless an event is cancelled by the venue. If an event is rescheduled, your ticket will be valid for the new date.</p>
-                    </section>
-                    <div className="h-px bg-zinc-800" /> {/* Divider */}
-                    <section>
-                        <h2 className="text-xl font-bold text-white mb-3">2. Entry & Code of Conduct</h2>
-                        <p>Management reserves the right to refuse entry to any guest for any reason, including but not limited to intoxication, disorderly conduct, or failure to comply with dress code guidelines. Guests removed from the venue for violating these rules will not be entitled to a refund.</p>
-                    </section>
-                    <div className="h-px bg-zinc-800" />
-                    <section>
-                        <h2 className="text-xl font-bold text-white mb-3">3. Age Restrictions</h2>
-                        <p>Unless otherwise stated, all events are 21+. A valid government-issued ID is required for entry. No exceptions.</p>
-                    </section>
-                    <div className="h-px bg-zinc-800" />
-                    <section>
-                        <h2 className="text-xl font-bold text-white mb-3">4. Liability</h2>
-                        <p>The venue is not responsible for lost or stolen personal items. Guests assume all risks associated with attending events, including risks of personal injury.</p>
-                    </section>
-                    <div className="h-px bg-zinc-800" />
-                    <section>
-                        <h2 className="text-xl font-bold text-white mb-3">5. Dress Code</h2>
-                        <p>We enforce a stylish dress code. Management reserves the right to deny entry based on attire. Athletic wear, excessively baggy clothing, and flip-flops are generally not permitted.</p>
-                    </section>
-                </div>
-            </div>
+  return (
+    <main className="min-h-screen bg-black text-white">
+      <JsonLd schema={getBreadcrumbSchema([{ name: 'Terms & Conditions', path: '/terms' }])} />
+      <div className="max-w-4xl mx-auto px-6 pt-32 pb-20">
+        <div className="mb-12 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-[#D4AF37] mb-4 font-heading uppercase">
+            Terms &amp; Conditions
+          </h1>
+          <p className="text-zinc-500 text-sm">Last Updated: December 2026</p>
         </div>
-    );
+
+        <div className="bg-zinc-900/30 border border-zinc-800 p-8 md:p-12 rounded-2xl shadow-2xl space-y-8 text-zinc-300 leading-relaxed font-sans">
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">
+              1. Tickets, VIP Tables &amp; Refund Policy
+            </h2>
+            <p>
+              All event ticket purchases and online VIP table reservations are final sale. We do not issue refunds, credits, or date changes unless an event is canceled by Reset HTX. If an event is moved to a new date, your existing ticket or table booking carries over automatically. On ticketed event nights, online VIP bookings cover your section reservation fee, while bottle minimums ($275 Wednesday through Saturday, $200 Sunday) and an automatic 20% gratuity are settled at the venue.
+            </p>
+          </section>
+
+          <div className="h-px bg-zinc-800" />
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">
+              2. 21+ Physical ID Requirement
+            </h2>
+            <p>
+              Reset HTX is strictly 21 and up on all operating nights. Every guest must show a valid, unexpired physical government-issued photo ID at the door (Driver&apos;s License, State ID, Passport, or US Military ID). Under Texas TABC rules, phone photos, screenshots, and paper copies cannot be accepted.
+            </p>
+          </section>
+
+          <div className="h-px bg-zinc-800" />
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">
+              3. Dress Code &amp; Guest Conduct
+            </h2>
+            <p>
+              We maintain an Upscale Chic dress code, with full-length pants or clean dark denim required for men after 9:00 PM and no athletic wear, gym shorts, jerseys, flip-flops, or slides. Door hosts and management have final say on entry, and guests who are intoxicated, disorderly, or out of dress code may be declined entry or asked to leave without a refund.
+            </p>
+          </section>
+
+          <div className="h-px bg-zinc-800" />
+
+          <section>
+            <h2 className="text-xl font-bold text-white mb-3">
+              4. Personal Items &amp; Venue Safety
+            </h2>
+            <p>
+              Please keep an eye on your belongings while visiting; Reset HTX is not responsible for lost, unattended, or damaged personal items in the lounge or parking areas. For lost and found inquiries, reach out to{' '}
+              <a href="mailto:resethtx@gmail.com" className="text-[#D4AF37] hover:underline">
+                resethtx@gmail.com
+              </a>{' '}
+              or call (832) 281-9991.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+  )
 }

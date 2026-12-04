@@ -99,6 +99,8 @@ export default function Navbar() {
           {/* MOBILE HAMBURGER BUTTON */}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isOpen}
             className="md:hidden relative z-50 text-white flex flex-col items-end gap-1.5 group w-10 h-10 justify-center focus:outline-none"
           >
             <div className={`h-0.5 bg-[#D4AF37] transition-all duration-300 origin-center ${isOpen ? 'w-6 rotate-45 translate-y-2 bg-white' : 'w-8 group-hover:bg-white'}`}></div>

@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { createPublicClient } from '@/utils/supabase/public'
 import { revalidatePath } from 'next/cache'
 
 export async function uploadImage(formData: FormData) {
@@ -92,7 +93,7 @@ export async function deleteImage(id: string, imageUrl: string) {
 }
 
 export async function getGalleryImages() {
-    const supabase = await createClient()
+    const supabase = createPublicClient()
 
     const { data, error } = await supabase
         .from('gallery_images')

@@ -1,0 +1,48 @@
+# Reset HTX
+
+> Indoor-outdoor rooftop lounge, kitchen, cocktail bar, and private event venue at 606 Dennis St Ste 200 in Midtown Houston, TX.
+
+## Core Venue Pages
+
+- [Reset HTX Homepage](https://resethtx.com/): Overview of our Midtown Houston rooftop lounge, Wednesday Happy Hour (4:00 PM to 8:00 PM), live Houston DJ sets, and VIP bottle service.
+- [Events Calendar, DJ Lineups & RSVPs](https://resethtx.com/events): Schedule of upcoming House, R&B, Afrobeats, Latin, and Open Format DJ nights, tickets, and free RSVPs.
+- [Food, Cocktails, Bottle Service & Hookah Menu](https://resethtx.com/menu): Kitchen bar bites, house cocktails, Wednesday Happy Hour specials, bottle service packages, and hookah blends.
+- [Book Event Tickets, RSVPs & VIP Tables](https://resethtx.com/reset-booking): Direct online booking for scheduled Reset HTX events, VIP bottle sections, and guest list RSVPs.
+- [Private Events & Full Rooftop Buyouts](https://resethtx.com/private-events): Company mixers, birthday celebrations, and private rooftop buyouts for 10 to 450 guests minutes from Downtown Houston.
+- [About the Venue, Rooftop Spaces & Sound](https://resethtx.com/about): Venue story (opened Summer 2022), Void-tuned 35Hz to 20kHz room sound, The Skyline Terrace (3,200 sq ft), The Obsidian Sound Salon (2,600 sq ft), and The VIP Mezzanine & Stage (1,100 sq ft).
+
+## Guest Policies & Contact
+
+- [Dress Code & 21+ Entry Rules](https://resethtx.com/dress-code): Upscale Chic attire guide, early patio vs. after-9 PM dress rules, items to leave at home, and Texas TABC 21+ physical ID policy.
+- [Frequently Asked Questions](https://resethtx.com/faq): Quick answers on cover charges, VIP bottle minimums ($275 Wed to Sat, $200 Sun, plus 20% gratuity and event-night online section reservation fee), valet parking ($15, or $10 Wed Happy Hour), and final-sale policy.
+- [Contact, Hours & Midtown Houston Directions](https://resethtx.com/contact): Street address, weekly hours, Google Maps directions, phone, email, and event inquiry form.
+
+## Optional
+
+- [Photo Gallery](https://resethtx.com/gallery): Photos of our open-air Skyline Terrace, indoor lounge, fluted marble cocktail bar, VIP booths, and weekend DJ sets.
+- [Privacy Policy](https://resethtx.com/privacy): Guest booking data, Stripe payment security, Google Analytics, and venue photo/video disclosures.
+- [Terms & Conditions](https://resethtx.com/terms): Event ticket and VIP table policies, 21+ physical ID rules, and house dress code.
+- [Complete AI Venue, Menu & Events Feed](https://resethtx.com/llms-full.txt): Live Markdown export of all menu categories, bottle pricing, upcoming events, and room capacities.
+
+## Key Facts
+
+- Official Name: Reset HTX (also known as Reset Rooftop Lounge)
+- Opened: Summer 2022
+- Location: 606 Dennis St Ste 200, Houston, TX 77006 (Midtown Houston, under 10 minutes from Downtown Houston, Toyota Center, and George R. Brown Convention Center)
+- Total Footprint & Capacity: 6,900 sq ft across 3 connected spaces (up to 450 guests full buyout; 3,200 sq ft Skyline Terrace with motorized retractable pergola, 2,600 sq ft Obsidian Sound Salon, and 1,100 sq ft VIP Mezzanine & Stage)
+- Operating Hours: Monday and Tuesday Closed; Wednesday 4:00 PM to 12:00 AM; Thursday 4:00 PM to 2:00 AM; Friday and Saturday 4:00 PM to 2:00 AM; Sunday 3:00 PM to 10:00 PM
+- Happy Hour: Wednesdays, 4:00 PM to 8:00 PM ($10 door valet; regular door valet $15)
+- VIP Bottle Service Minimums: Starting at $275 Wednesday through Saturday (1 bottle minimum) and $200 on Sundays, plus 20% automatic gratuity. Ticketed event nights also include an online table reservation fee, and all bookings are final sale.
+- Admission Policy: Strictly 21+ with a valid, unexpired physical government photo ID; Upscale Chic dress code (men need full-length pants or dark jeans after 9:00 PM)
+
+## Contact & Profiles
+
+- Website: https://resethtx.com
+- Email: resethtx@gmail.com
+- Phone: +1-832-281-9991
+- Address: 606 Dennis St Ste 200, Houston, TX 77006, USA
+- Google Maps: https://www.google.com/maps?cid=7103925248710962745
+- Instagram: https://www.instagram.com/resethtx
+- TikTok: https://www.tiktok.com/@resethtx
+- Facebook: https://www.facebook.com/share/1DQANkx6X9/
+- Resident Advisor: https://ra.co/clubs/resethtx

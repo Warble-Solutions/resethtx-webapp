@@ -34,6 +34,7 @@ const EventCard: React.FC<EventCardProps> = ({
             src={imageUrl}
             alt={title}
             fill
+            sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover group-hover:scale-110 transition-transform duration-700"
           />
         ) : (
@@ -51,17 +52,18 @@ const EventCard: React.FC<EventCardProps> = ({
           {date} • {formatEventTime(time, endTime)}
         </div>
         <h3 className="text-2xl font-heading font-bold text-white leading-tight mb-3 group-hover:text-[#D4AF37] transition-colors">
-          {title}
+          <Link href={link} onClick={(e) => e.stopPropagation()}>
+            {title}
+          </Link>
         </h3>
-        <p className="text-slate-400 text-sm line-clamp-2 mb-6 grow">
-          {description}
-        </p>
+        <p className="text-slate-400 text-sm line-clamp-2 mb-6 grow">{description}</p>
 
         {/* Footer */}
         <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
           <span className="text-white font-bold text-lg">{price}</span>
           <Link
             href={link}
+            onClick={(e) => e.stopPropagation()}
             className="text-[#D4AF37] hover:text-white font-bold text-sm uppercase tracking-wide transition-colors flex items-center gap-1"
           >
             DETAILS

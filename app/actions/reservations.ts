@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { createPublicClient } from '@/utils/supabase/public'
 import { getTransporter } from '@/lib/mail'
 import { stripe } from '@/lib/stripe'
 import { getHoustonToday, isClosedDay } from '@/lib/houston-date'
@@ -440,7 +441,7 @@ export interface DayEvent {
 }
 
 export async function getEventByDate(date: string): Promise<{ hasEvent: boolean; events: DayEvent[] }> {
-    const supabase = await createClient()
+    const supabase = createPublicClient()
 
     try {
         // Event dates are stored as Houston calendar dates without timezone

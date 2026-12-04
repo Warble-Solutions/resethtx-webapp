@@ -1,4 +1,13 @@
+import type { Metadata } from 'next'
 import Sidebar from './sidebar'
+
+export const metadata: Metadata = {
+  title: 'Admin Portal',
+  robots: {
+    index: false,
+    follow: false,
+  },
+}
 
 export default function AdminLayout({
   children,
@@ -12,8 +21,6 @@ export default function AdminLayout({
 
       {/* Main Content Area */}
       <main className="flex-1 overflow-y-auto h-full w-full relative">
-
-
         <div className="p-4 md:p-8 pb-20 md:pb-8">
           {children}
         </div>

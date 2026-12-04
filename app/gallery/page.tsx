@@ -1,13 +1,25 @@
+import type { Metadata } from 'next'
 import GalleryContent from './gallery-content'
+import JsonLd from '@/app/components/JsonLd'
 import { getGalleryImages } from '@/app/actions/gallery'
+import { getBreadcrumbSchema } from '@/lib/schemas'
+import { buildPageMetadata } from '@/lib/metadata'
 
-export const revalidate = 60 // Revalidate every minute
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Photo Gallery: Rooftop Patio, Lounge & Nightlife',
+  description:
+    'Photos from inside Reset HTX in Midtown Houston, including our open-air Skyline Terrace, marble cocktail bar, VIP booths, and weekend DJ nights.',
+  path: '/gallery',
+})
+
+export const revalidate = 60
 
 export default async function GalleryPage() {
   const images = await getGalleryImages()
 
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-[#C59D24] selection:text-black pt-32 pb-20">
+    <main className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black pt-32 pb-20">
+      <JsonLd schema={getBreadcrumbSchema([{ name: 'Gallery', path: '/gallery' }])} />
 
       {/* HEADER */}
       <div className="max-w-7xl mx-auto px-6 mb-16 text-center">
@@ -19,7 +31,6 @@ export default async function GalleryPage() {
 
       {/* CLIENT GALLERY COMPONENT */}
       <GalleryContent initialImages={images} />
-
     </main>
   )
 }

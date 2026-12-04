@@ -31,7 +31,9 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files
-# .env*
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel
@@ -43,12 +45,16 @@ next-env.d.ts
 #databse pass
 .cas.txt
 
-# Image backup from compression script
+# Image backup & archives
 _image_backup/
-reset-htx-cpanel*.tar.gz
+*.zip
+*.tar.gz
 
-# Environment secrets
-.env.local
+# Local agent skills & operational scripts
+.agents/
+scripts/.sent_emails.json
+scripts/resend-*.mjs
+scripts/build-cpanel.ps1
 
 # Google service account key
 *.json

@@ -1,40 +1,36 @@
 'use client'
 
-import React from 'react' // add explicit React import if needed or just rely on next
+import React from 'react'
 import Image from 'next/image'
 import { Crown, Star, Briefcase } from 'lucide-react'
 import { useInquire } from '../context/InquireContext'
 
-interface ExclusiveAccessProps {
-    // onInquire: () => void // Removed as we use Links now
-}
-
-export default function ExclusiveAccess({ }: ExclusiveAccessProps) {
+export default function ExclusiveAccess() {
     const { openInquiry } = useInquire()
     const cards = [
         {
             id: 1,
             title: 'VIP BOTTLE SERVICE',
-            description: 'Premium spirits, private seating, and personal service for you and your crew.',
+            description: 'Raised VIP booths and dedicated bottle service for your group, starting at $275 Wed to Sat and $200 on Sundays.',
             icon: <Crown className="w-5 h-5 text-black" />,
-            buttonText: 'BOOK NOW',
+            buttonText: 'BOOK A SECTION',
             image: '/images/event-1.jpg',
         },
         {
             id: 2,
             title: 'PRIVATE PARTIES',
-            description: 'Celebrate in style with a dedicated section and custom packages.',
+            description: 'Grab a semi-private lounge area for birthdays, graduations, and group nights out without planning from scratch.',
             icon: <Star className="w-5 h-5 text-black" />,
-            buttonText: 'INQUIRE',
-            image: '/images/event-2.png',
+            buttonText: 'PLAN A PARTY',
+            image: '/images/venue/reset-vip-velvet-lounge.webp',
         },
         {
             id: 3,
             title: 'CORPORATE EVENTS',
-            description: 'Impress clients and team members with a unique rooftop experience.',
+            description: 'Host 10 to 450 guests minutes from Downtown Houston with skyline patio views, catering, full bar, A/V, and door valet.',
             icon: <Briefcase className="w-5 h-5 text-black" />,
-            buttonText: 'CONTACT US',
-            image: '/images/corpo.avif',
+            buttonText: 'INQUIRE FOR GROUPS',
+            image: '/images/venue/reset-cocktail-bar.webp',
         }
     ]
 
@@ -52,8 +48,6 @@ export default function ExclusiveAccess({ }: ExclusiveAccessProps) {
                             EXCLUSIVE <span className="bg-[#D3AE3A] text-black px-2 inline-block transform -skew-x-6">ACCESS</span>
                         </h2>
                     </div>
-
-                    {/* Removed Book Table Button */}
                 </div>
 
                 {/* Cards Grid */}
@@ -69,8 +63,9 @@ export default function ExclusiveAccess({ }: ExclusiveAccessProps) {
                                 {/* Background Image */}
                                 <Image
                                     src={card.image}
-                                    alt={card.title}
+                                    alt={`${card.title} at Reset HTX Rooftop Lounge Midtown Houston`}
                                     fill
+                                    sizes="(max-width: 768px) 100vw, 33vw"
                                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                                 />
 
@@ -89,13 +84,7 @@ export default function ExclusiveAccess({ }: ExclusiveAccessProps) {
                                         {card.title}
                                     </h3>
 
-                                    <div className="overflow-hidden h-0 group-hover:h-auto transition-all duration-500 opacity-0 group-hover:opacity-100 mb-0 group-hover:mb-6">
-                                        <p className="text-slate-300 text-sm leading-relaxed">
-                                            {card.description}
-                                        </p>
-                                    </div>
-
-                                    <p className="text-slate-400 text-sm leading-relaxed mb-6 line-clamp-2 md:line-clamp-none group-hover:text-white transition-colors">
+                                    <p className="text-slate-300 text-sm leading-relaxed mb-6 group-hover:text-white transition-colors">
                                         {card.description}
                                     </p>
 

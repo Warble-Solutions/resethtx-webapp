@@ -1,22 +1,26 @@
 import type { Metadata } from 'next'
 import AboutClient from './AboutClient'
 import JsonLd from '@/app/components/JsonLd'
-import { faqs } from '@/app/components/FAQSection'
-import { getFaqSchema } from '@/lib/schemas'
+import { getApprovedTestimonials } from '@/app/actions/testimonials'
+import { getBreadcrumbSchema } from '@/lib/schemas'
+import { buildPageMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: "About Us | Reset HTX Rooftop Lounge & Kitchen Midtown Houston",
-  description: "Learn about Reset HTX — Midtown Houston's premier rooftop lounge. Where business meets leisure, culinary craft meets luxury, and high-fidelity sound elevates your evening.",
-  alternates: {
-    canonical: '/about',
-  },
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About the Venue, Rooftop Spaces & Sound',
+  description:
+    'Get to know Reset HTX at 606 Dennis St in Midtown Houston, home to our 3,200 sq ft Skyline Terrace, Void-tuned Obsidian Sound Salon, VIP Mezzanine, and house cocktail bar.',
+  path: '/about',
+})
 
-export default function AboutPage() {
+export const revalidate = 3600
+
+export default async function AboutPage() {
+  const testimonials = await getApprovedTestimonials()
+
   return (
     <main>
-      <JsonLd schema={getFaqSchema(faqs)} />
-      <AboutClient />
+      <JsonLd schema={getBreadcrumbSchema([{ name: 'About Us', path: '/about' }])} />
+      <AboutClient testimonials={testimonials || []} />
     </main>
   )
 }

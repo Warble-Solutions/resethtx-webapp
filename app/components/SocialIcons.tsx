@@ -7,9 +7,9 @@ interface SocialIconsProps {
 
 export default function SocialIcons({ className = '' }: SocialIconsProps) {
     const links = {
-        instagram: "https://www.instagram.com/resethtx?igsh=Y3F0eTA0Y211eGI1",
-        facebook: "https://www.facebook.com/share/1DQANkx6X9/?mibextid=wwXIfr",
-        tiktok: "https://www.tiktok.com/@resethtx?_r=1&_t=ZP-92OsOSCeXdf"
+        instagram: "https://www.instagram.com/resethtx",
+        facebook: "https://www.facebook.com/share/1DQANkx6X9/",
+        tiktok: "https://www.tiktok.com/@resethtx"
     }
 
     return (

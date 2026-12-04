@@ -11,8 +11,9 @@ export default function HappyHourSection() {
                 <div className="relative w-full md:w-1/2 h-64 md:h-auto overflow-hidden">
                     <Image
                         src="/images/dancing.jpeg"
-                        alt="Happy Hour"
+                        alt="Wednesday Rooftop Happy Hour at Reset HTX in Midtown Houston"
                         fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover scale-110 group-hover:scale-100 transition-transform duration-[1500ms] ease-out"
                     />
                     <div className="absolute inset-0 bg-black/40" />
@@ -27,17 +28,17 @@ export default function HappyHourSection() {
                     <div className="font-sans text-white text-lg md:text-xl space-y-4 mb-8">
                         <div>
                             <p className="text-[#D4AF37] font-bold text-sm tracking-widest uppercase mb-1">When</p>
-                            <p className="text-2xl font-bold">Wed - Fri: 4 PM - 8 PM</p>
+                            <p className="text-2xl font-bold">Wednesdays, 4 PM to 8 PM</p>
                         </div>
 
                         <div>
-                            <p className="text-[#D4AF37] font-bold text-sm tracking-widest uppercase mb-1">Vibe</p>
-                            <p className="text-xl">Top 40 & Global Sounds</p>
+                            <p className="text-[#D4AF37] font-bold text-sm tracking-widest uppercase mb-1">Music</p>
+                            <p className="text-xl">Open Format, R&amp;B &amp; Throwbacks</p>
                         </div>
 
                         <div>
-                            <p className="text-[#D4AF37] font-bold text-sm tracking-widest uppercase mb-1">Offer</p>
-                            <p className="text-slate-300">Join us for specials on drinks and bites.</p>
+                            <p className="text-[#D4AF37] font-bold text-sm tracking-widest uppercase mb-1">On Special</p>
+                            <p className="text-slate-300">House cocktails, shareable bar bites, patio hookah, and $10 door valet at 606 Dennis St.</p>
                         </div>
                     </div>
 

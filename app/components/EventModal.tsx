@@ -2,10 +2,9 @@
 
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
-import EventBookingSystem from './EventBookingSystem'
 import { purchaseTickets } from '@/app/actions/checkout'
 import { formatEventTime } from '../utils/format'
-import { useReservation } from '../context/ReservationContext' // NEW
+import { useReservation } from '../context/ReservationContext'
 
 interface Event {
     id: string
@@ -35,7 +34,6 @@ interface EventModalProps {
 export default function EventModal({ isOpen, onClose, event, events }: EventModalProps) {
     // Normalize to array
     const allEvents = events || (event ? [event] : [])
-    const activeEvent = allEvents.length > 0 ? allEvents[0] : null
 
     // For single event flow, we use 'view' state. 
     // For multi event flow, each item renders its own 'Details' block, and clicking a CTA sets 'bookingEvent' state.
@@ -123,11 +121,12 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
     }
 
     const formatDate = (dateString: string) => {
-        const date = new Date(dateString)
+        const date = new Date(`${String(dateString).slice(0, 10)}T12:00:00Z`)
         return date.toLocaleDateString('en-US', {
             month: '2-digit',
             day: '2-digit',
-            year: 'numeric'
+            year: 'numeric',
+            timeZone: 'America/Chicago',
         })
     }
 
@@ -211,7 +210,7 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
                 </div>
 
                 <p className="text-slate-400 leading-relaxed mb-10 max-w-md">
-                    {ev.description || "Join us for an unforgettable night at Reset HTX."}
+                    {ev.description || "Live DJs, cocktails, hookah, and rooftop views at Reset HTX in Midtown Houston."}
                 </p>
 
                 {/* Grid of buttons */}
@@ -256,7 +255,7 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
             <div className="relative z-10 w-full max-w-5xl bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl flex flex-col h-[90vh] md:h-auto md:max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
                 {/* Watermark */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none opacity-[0.03]">
-                    <img src="/logos/r_logo.png" alt="Brand" className="w-[80%]" />
+                    <Image src="/logos/r_logo.png" alt="Reset HTX Emblem" width={400} height={400} className="w-[80%] h-auto mx-auto" />
                 </div>
 
                 <div className="absolute top-4 right-4 z-50 flex gap-2">
