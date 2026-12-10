@@ -148,7 +148,14 @@ export default function AboutClient({
   const [lightingMode, setLightingMode] = useState<'sunset' | 'dusk' | 'midnight'>('sunset')
 
   const activeLighting = LIGHTING_PRESETS[lightingMode]
-  const featuredReviews = testimonials.slice(0, 3)
+  const featuredReviews = testimonials
+    .filter(
+      (t) =>
+        !/\b(drinks?|cocktails?|liquors?|spirits?|bottles?|alcohol|tequila|hookah|happy\s+hour|bartenders?|shots?)\b/i.test(
+          t.quote || ''
+        )
+    )
+    .slice(0, 3)
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-[#D4AF37] selection:text-black pt-20 sm:pt-24 pb-0 relative overflow-hidden">
@@ -730,7 +737,7 @@ export default function AboutClient({
                 </h3>
 
                 <p className="text-zinc-400 text-sm font-sans leading-relaxed font-light mb-6">
-                  Great venues come down to how people treat you at the door and at your table. From valet drop-off on Dennis St to our hosts, bartenders, and VIP servers, our crew keeps check-in smooth and your section taken care of all night.
+                  Great venues come down to how people treat you at the door and at your table. From valet drop-off on Dennis St to our hosts, kitchen staff, and VIP servers, our crew keeps check-in smooth and your section taken care of all night.
                 </p>
 
                 <div className="space-y-2.5">

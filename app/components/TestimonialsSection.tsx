@@ -8,12 +8,18 @@ export interface TestimonialItem {
   rating?: number
 }
 
+const HIDDEN_REVIEW_PATTERN =
+  /\b(drinks?|cocktails?|liquors?|spirits?|bottles?|alcohol|tequila|hookah|happy\s+hour|bartenders?|shots?)\b/i
+
 export default function TestimonialsSection({
   testimonials,
 }: {
   testimonials: TestimonialItem[]
 }) {
-  if (!testimonials || testimonials.length === 0) return null
+  const visibleTestimonials = (testimonials || []).filter(
+    (t) => !HIDDEN_REVIEW_PATTERN.test(t.quote || '')
+  )
+  if (visibleTestimonials.length === 0) return null
 
   return (
     <section className="py-24 bg-[#0F172A] border-t border-white/5 relative overflow-hidden">
@@ -33,7 +39,7 @@ export default function TestimonialsSection({
         </div>
 
         <div className="flex overflow-x-auto gap-8 pb-8 snap-x snap-mandatory custom-scrollbar">
-          {testimonials.map((t) => {
+          {visibleTestimonials.map((t) => {
             const displayName = (t.author_name || 'Guest').trim() || 'Guest'
             const initial = displayName.charAt(0).toUpperCase()
 
