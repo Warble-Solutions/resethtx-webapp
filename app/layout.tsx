@@ -13,6 +13,7 @@ import { ReservationProvider } from './context/ReservationContext'
 import GlobalReservationModal from './components/GlobalReservationModal'
 import { InquireProvider } from './context/InquireContext'
 import GlobalInquireModal from './components/GlobalInquireModal'
+import AgeGateModal from './components/AgeGateModal'
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -116,6 +117,9 @@ export default function RootLayout({
         />
         <ReservationProvider>
           <InquireProvider>
+            <AdminHidden>
+              <AgeGateModal />
+            </AdminHidden>
             <GlobalReservationModal />
             <GlobalInquireModal />
             <Navbar />
