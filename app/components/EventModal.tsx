@@ -328,15 +328,20 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
                                             <input required type="email" value={userEmail} onChange={e => setUserEmail(e.target.value)} className="w-full bg-[#050505] border border-white/10 text-white rounded-lg p-3 focus:border-[#D4AF37] outline-none" placeholder="jane@example.com" />
                                         </div>
 
-                                        <div className="grid grid-cols-2 gap-4">
-                                            <div>
-                                                <label className="text-xs font-bold text-slate-400 uppercase block mb-2">Phone</label>
-                                                <input required type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full bg-[#050505] border border-white/10 text-white rounded-lg p-3 focus:border-[#D4AF37] outline-none" placeholder="(555) 555-5555" />
+                                        <div className="space-y-2">
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <div>
+                                                    <label className="text-xs font-bold text-slate-400 uppercase block mb-2">Phone</label>
+                                                    <input required type="tel" value={userPhone} onChange={e => setUserPhone(e.target.value)} className="w-full bg-[#050505] border border-white/10 text-white rounded-lg p-3 focus:border-[#D4AF37] outline-none" placeholder="(555) 555-5555" />
+                                                </div>
+                                                <div>
+                                                    <label className="text-xs font-bold text-slate-400 uppercase block mb-2">Date of Birth</label>
+                                                    <input required type="date" max={new Date(new Date().setFullYear(new Date().getFullYear() - 21)).toISOString().split('T')[0]} value={userDob} onChange={e => setUserDob(e.target.value)} className="w-full bg-[#050505] border border-white/10 text-white rounded-lg p-3 focus:border-[#D4AF37] outline-none [color-scheme:dark]" />
+                                                </div>
                                             </div>
-                                            <div>
-                                                <label className="text-xs font-bold text-slate-400 uppercase block mb-2">Date of Birth</label>
-                                                <input required type="date" max={new Date(new Date().setFullYear(new Date().getFullYear() - 21)).toISOString().split('T')[0]} value={userDob} onChange={e => setUserDob(e.target.value)} className="w-full bg-[#050505] border border-white/10 text-white rounded-lg p-3 focus:border-[#D4AF37] outline-none [color-scheme:dark]" />
-                                            </div>
+                                            <p className="text-xs text-zinc-400 leading-relaxed">
+                                                By providing your phone number, you agree to receive booking-related texts from Reset HTX. Msg &amp; data rates may apply. Reply STOP to opt out.
+                                            </p>
                                         </div>
 
                                         <div className="mb-4">

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import JsonLd from '@/app/components/JsonLd'
 import { getBreadcrumbSchema } from '@/lib/schemas'
 import { buildPageMetadata } from '@/lib/metadata'
@@ -6,7 +7,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
   title: 'Terms & Conditions',
   description:
-    'Read the guest terms for Reset HTX in Midtown Houston, including ticket and VIP table policies, 21+ physical ID entry rules, and house dress code.',
+    'Read the guest terms for Reset HTX in Midtown Houston, including ticket and VIP table policies, 21+ physical ID entry rules, SMS terms, and house dress code.',
   path: '/terms',
 })
 
@@ -66,6 +67,19 @@ export default function TermsPage() {
                 resethtx@gmail.com
               </a>{' '}
               or call (832) 281-9991.
+            </p>
+          </section>
+
+          <div className="h-px bg-zinc-800" />
+
+          <section id="sms-terms">
+            <h2 className="text-xl font-bold text-white mb-3">5. SMS Terms</h2>
+            <p>
+              Reset HTX (RESET BAR LLC) sends text messages to guests who text us first or give their number when booking. Messages include replies to your questions, booking confirmations, payment links, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe and HELP for help. Carriers are not liable for delayed or undelivered messages. See our Privacy Policy at{' '}
+              <Link href="/privacy" className="text-[#D4AF37] hover:underline">
+                resethtx.com/privacy
+              </Link>
+              .
             </p>
           </section>
         </div>

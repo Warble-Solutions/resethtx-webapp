@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy',
   description:
-    'Read how Reset HTX (606 Dennis St Ste 200, Houston, TX 77006) handles ticket purchases, table reservations, payment security, and guest privacy.',
+    'Read how Reset HTX (606 Dennis St Ste 200, Houston, TX 77006) handles ticket purchases, table reservations, SMS messaging, payment security, and guest privacy.',
   path: '/privacy',
 })
 
@@ -50,8 +50,20 @@ export default function PrivacyPage() {
 
           <div className="h-px bg-zinc-800" />
 
+          <section id="sms-messaging">
+            <h2 className="text-xl font-bold text-white mb-3">4. SMS / Text Messaging</h2>
+            <p className="mb-4">
+              When you text Reset HTX or give us your mobile number for a booking, we use it only to reply to your messages and to send booking-related texts (confirmations, payment links, and event-day reminders). Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help.
+            </p>
+            <p className="font-semibold text-white">
+              Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. SMS opt-in data and consent will not be shared with any third parties.
+            </p>
+          </section>
+
+          <div className="h-px bg-zinc-800" />
+
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">4. Venue Photography &amp; Video</h2>
+            <h2 className="text-xl font-bold text-white mb-3">5. Venue Photography &amp; Video</h2>
             <p>
               Our photo and video team captures weekend nights and special events inside Reset HTX. By entering the lounge, you understand that crowd and atmosphere footage may appear on our website or official social media pages.
             </p>
@@ -60,14 +72,33 @@ export default function PrivacyPage() {
           <div className="h-px bg-zinc-800" />
 
           <section>
-            <h2 className="text-xl font-bold text-white mb-3">5. Questions or Data Requests</h2>
-            <p>
+            <h2 className="text-xl font-bold text-white mb-3">6. Contact &amp; Business Addresses</h2>
+            <p className="mb-4">
               If you have a question about your booking data or want an inquiry removed, email us at{' '}
               <a href="mailto:resethtx@gmail.com" className="text-[#D4AF37] hover:underline">
                 resethtx@gmail.com
-              </a>{' '}
-              or write to Reset HTX, 606 Dennis St Ste 200, Houston, TX 77006.
+              </a>
+              , call{' '}
+              <a href="tel:+18322819991" className="text-[#D4AF37] hover:underline">
+                (832) 281-9991
+              </a>
+              , or text{' '}
+              <a href="sms:+13462585757" className="text-[#D4AF37] hover:underline">
+                (346) 258-5757
+              </a>
+              .
             </p>
+            <div className="space-y-1.5 text-sm text-zinc-300">
+              <p>
+                <strong className="text-white">Business Entity:</strong> Reset HTX (RESET BAR LLC)
+              </p>
+              <p>
+                <strong className="text-white">Head office:</strong> 5411 Darling Street, Houston, TX 77007
+              </p>
+              <p>
+                <strong className="text-white">Venue / operations:</strong> 606 Dennis St Ste 200, Houston, TX 77006
+              </p>
+            </div>
           </section>
         </div>
       </div>

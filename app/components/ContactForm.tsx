@@ -114,28 +114,33 @@ export default function ContactForm({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label className="block text-xs font-bold uppercase text-slate-500 mb-2">Phone</label>
-            <input
-              name="phone"
-              required
-              type="tel"
-              className="w-full bg-black border border-white/10 rounded-lg p-3 text-white focus:border-[#C59D24] outline-none transition-colors"
-              placeholder="(832) 555-0199"
-            />
+        <div className="space-y-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-500 mb-2">Phone</label>
+              <input
+                name="phone"
+                required
+                type="tel"
+                className="w-full bg-black border border-white/10 rounded-lg p-3 text-white focus:border-[#C59D24] outline-none transition-colors"
+                placeholder="(832) 555-0199"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold uppercase text-slate-500 mb-2">
+                Date of Birth (21+)
+              </label>
+              <input
+                name="dob"
+                required
+                type="date"
+                className="w-full bg-black border border-white/10 rounded-lg p-3 text-white focus:border-[#C59D24] outline-none transition-colors [color-scheme:dark]"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block text-xs font-bold uppercase text-slate-500 mb-2">
-              Date of Birth (21+)
-            </label>
-            <input
-              name="dob"
-              required
-              type="date"
-              className="w-full bg-black border border-white/10 rounded-lg p-3 text-white focus:border-[#C59D24] outline-none transition-colors [color-scheme:dark]"
-            />
-          </div>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            By providing your phone number, you agree to receive booking-related texts from Reset HTX. Msg &amp; data rates may apply. Reply STOP to opt out.
+          </p>
         </div>
 
         <div>

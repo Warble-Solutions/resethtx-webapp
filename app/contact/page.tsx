@@ -68,17 +68,23 @@ export default async function ContactPage() {
               </svg>
             </div>
             <div>
-              <h2 className="font-heading text-xl font-bold text-white mb-2">Location</h2>
-              <a
-                href={VERIFIED_MAPS_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-300 hover:text-[#D4AF37] transition-colors font-sans block"
-              >
-                {settings?.address || '606 Dennis St Ste 200, Houston, TX 77006'}
-              </a>
+              <h2 className="font-heading text-xl font-bold text-white mb-2">Locations</h2>
+              <p className="text-slate-300 font-sans">
+                <span className="text-white font-semibold">Venue / operations:</span>{' '}
+                <a
+                  href={VERIFIED_MAPS_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#D4AF37] transition-colors"
+                >
+                  {settings?.address || '606 Dennis St Ste 200, Houston, TX 77006'}
+                </a>
+              </p>
               <p className="text-slate-500 text-sm font-sans mt-1">
                 Door valet out front ($15 regular, or $10 Wed Happy Hour 4 PM to 8 PM)
+              </p>
+              <p className="text-slate-400 text-sm font-sans mt-3">
+                <span className="text-slate-300 font-semibold">Head office:</span> 5411 Darling Street, Houston, TX 77007
               </p>
             </div>
           </div>
@@ -161,17 +167,31 @@ export default async function ContactPage() {
             </div>
             <div>
               <h2 className="font-heading text-xl font-bold text-white mb-2">Direct Contact</h2>
-              <p className="text-slate-400 font-sans">
-                <a href={`mailto:${email}`} className="hover:text-[#D4AF37] transition-colors">
-                  {email}
-                </a>
-                <br />
-                <a
-                  href={`tel:+1${cleanPhoneDigits.length === 10 ? cleanPhoneDigits : '8322819991'}`}
-                  className="hover:text-[#D4AF37] transition-colors"
-                >
-                  {phone}
-                </a>
+              <p className="text-slate-400 font-sans space-y-1">
+                <span className="block">
+                  <a href={`mailto:${email}`} className="hover:text-[#D4AF37] transition-colors">
+                    {email}
+                  </a>
+                </span>
+                <span className="block">
+                  Call:{' '}
+                  <a
+                    href={`tel:+1${cleanPhoneDigits.length === 10 ? cleanPhoneDigits : '8322819991'}`}
+                    className="text-slate-300 hover:text-[#D4AF37] transition-colors"
+                  >
+                    {phone}
+                  </a>
+                </span>
+                <span className="block pt-2 text-slate-300">
+                  Text us:{' '}
+                  <a
+                    href="sms:+13462585757"
+                    className="text-[#D4AF37] font-semibold hover:underline"
+                  >
+                    (346) 258-5757
+                  </a>
+                  . By texting us, you agree to receive replies and booking-related messages. Msg &amp; data rates may apply. Reply STOP to opt out.
+                </span>
               </p>
             </div>
           </div>

@@ -93,6 +93,9 @@ export default function CheckoutForm({ clientSecret }: { clientSecret: string })
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white"
                 />
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                    By providing your phone number, you agree to receive booking-related texts from Reset HTX. Msg &amp; data rates may apply. Reply STOP to opt out.
+                </p>
             </div>
 
             <PaymentElement />
