@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://resethtx.com'
 export const DEFAULT_OG_IMAGE = '/images/venue/og-hero-1200x630.jpg'
-export const DEFAULT_OG_ALT = 'Reset HTX Rooftop Lounge and Cocktail Bar in Midtown Houston'
+export const DEFAULT_OG_ALT = 'Reset HTX Rooftop Lounge in Midtown Houston'
 
 interface BuildPageMetadataOptions {
   title: string

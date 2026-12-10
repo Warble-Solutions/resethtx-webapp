@@ -9,7 +9,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
     title: 'Book Event Tickets, RSVPs & VIP Tables',
     description:
-        'Pick a date to grab event tickets, guest list RSVPs, or VIP bottle tables at Reset HTX Rooftop Lounge at 606 Dennis St in Midtown Houston.',
+        'Pick a date to grab event tickets, guest list RSVPs, or VIP tables at Reset HTX Rooftop Lounge at 606 Dennis St in Midtown Houston.',
     path: '/reset-booking',
 })
 

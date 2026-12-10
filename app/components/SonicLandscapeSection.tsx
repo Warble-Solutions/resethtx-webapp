@@ -18,7 +18,7 @@ const musicGenres = [
   },
   {
     name: 'Open Format & Sunset Sets',
-    time: 'Wednesday Happy Hour',
+    time: 'Wednesday Patio Hours',
     width: '85%',
   },
 ]
@@ -35,7 +35,7 @@ export default function SonicLandscapeSection() {
           </h2>
 
           <p className="text-slate-400 text-lg mb-12 leading-relaxed max-w-md">
-            Early evenings start out easy on the patio with sunset drinks and hookah at Reset HTX. As the night picks up, Houston DJs take over the booth on our Void sound system with House, R&amp;B, Afrobeats, and Latin sets until 2 AM.
+            Early evenings start out easy on the patio with sunset skyline views and shareable plates at Reset HTX. As the night picks up, Houston DJs take over the booth on our Void sound system with House, R&amp;B, Afrobeats, and Latin sets until 2 AM.
           </p>
 
           <div className="space-y-8">

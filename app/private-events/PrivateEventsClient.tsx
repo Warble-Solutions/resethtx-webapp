@@ -81,7 +81,7 @@ export default function PrivateEventsClient() {
               Less than ten minutes from Downtown Houston, Reset HTX gives your group 6,900 sq ft across three connected areas: our open-air Skyline Terrace (up to 250 guests), indoor Obsidian Sound Salon (up to 150 guests), and raised VIP Mezzanine (up to 60 guests).
             </p>
             <p>
-              Reserve a dedicated lounge section for a birthday, graduation, or engagement party, or rent out the full venue for a company mixer or reception. Our team handles the bar packages, catering coordination, DJ sound, lighting, and door valet so you can enjoy your own night.
+              Reserve a dedicated lounge section for a birthday, graduation, or engagement party, or rent out the full venue for a company mixer or reception. Our team handles catering coordination, custom packages, DJ sound, lighting, and door valet so you can enjoy your own night.
             </p>
           </div>
 
@@ -134,8 +134,8 @@ export default function PrivateEventsClient() {
                 desc: 'Void sound system, DJ booth, microphones, and TVs',
               },
               {
-                title: 'Bar & Catering',
-                desc: 'Open bar tabs, bottle service, and custom food packages',
+                title: 'Catering & Packages',
+                desc: 'Catering and custom packages tailored to your group',
               },
               {
                 title: 'Door Valet',
@@ -163,7 +163,7 @@ export default function PrivateEventsClient() {
             <div className="relative h-72 md:h-full col-span-1 rounded-lg overflow-hidden group border border-white/5">
               <Image
                 src="/images/venue/reset-lounge-bar-sweep.webp"
-                alt="Full indoor lounge and marble cocktail bar available for private buyouts at Reset HTX"
+                alt="Full indoor lounge space available for private buyouts at Reset HTX"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover group-hover:scale-110 transition-transform duration-700"
@@ -174,8 +174,8 @@ export default function PrivateEventsClient() {
             <div className="flex flex-col gap-4 h-auto md:h-full col-span-1">
               <div className="relative h-60 md:h-auto md:flex-1 rounded-lg overflow-hidden group border border-white/5">
                 <Image
-                  src="/private_page/1.png"
-                  alt="House cocktails prepared for private events at Reset HTX Midtown Houston"
+                  src="/images/venue/reset-skyline-terrace.webp"
+                  alt="Open-air Skyline Terrace for private events at Reset HTX Midtown Houston"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
@@ -183,8 +183,8 @@ export default function PrivateEventsClient() {
               </div>
               <div className="relative h-60 md:h-auto md:flex-1 rounded-lg overflow-hidden group border border-white/5">
                 <Image
-                  src="/private_page/3.jpeg"
-                  alt="VIP bottle presentation for private celebrations at Reset HTX"
+                  src="/images/venue/reset-vip-velvet-lounge.webp"
+                  alt="VIP velvet lounge seating for private celebrations at Reset HTX"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover group-hover:scale-110 transition-transform duration-700"

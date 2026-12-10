@@ -16,12 +16,12 @@ export const faqs = [
   {
     question: 'HOW DO VIP TABLE MINIMUMS WORK?',
     answer:
-      'Wednesday through Saturday, VIP bottle sections start at a $275 minimum (1 bottle). On Sundays, select bottles start at $200. A 20% automatic gratuity is added to all checks.\n\nOn ticketed event nights, locking in your section online also includes a table reservation fee.',
+      'Wednesday through Saturday, VIP sections start at a $275 minimum. On Sundays, VIP sections start at a $200 minimum. A 20% automatic gratuity is added to all checks.\n\nOn ticketed event nights, locking in your section online also includes a table reservation fee.',
   },
   {
     question: 'WHERE DO I PARK?',
     answer:
-      'Door-side valet parking is right outside our entrance at 606 Dennis St for $15, or $10 during Wednesday Happy Hour from 4:00 PM to 8:00 PM. Limited Midtown street parking and Uber/Lyft drop-off are also right out front.',
+      'Door-side valet parking is right outside our entrance at 606 Dennis St for $15, or $10 on Wednesdays 4 to 8 PM. Limited Midtown street parking and Uber/Lyft drop-off are also right out front.',
   },
   {
     question: 'HOW LONG DO WE KEEP OUR TABLE?',
@@ -39,7 +39,7 @@ export const faqs = [
   },
   {
     question: 'IS GRATUITY INCLUDED?',
-    answer: 'Yes, a 20% gratuity is automatically added to all bar tabs and VIP bottle orders.',
+    answer: 'Yes, a 20% gratuity is automatically added to all venue orders and VIP sections.',
   },
   {
     question: 'WHAT IS THE DRESS CODE?',

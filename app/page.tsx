@@ -7,9 +7,9 @@ import { getEventsItemListSchema, getFaqSchema, HOMEPAGE_FAQS } from '@/lib/sche
 import { buildPageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Reset HTX | Rooftop Lounge, Cocktails & Nightlife in Midtown Houston',
+  title: 'Reset HTX | Rooftop Lounge & Nightlife in Midtown Houston',
   description:
-    "Midtown Houston's indoor-outdoor rooftop lounge and cocktail bar at 606 Dennis St. Open Wednesday through Sunday for Downtown skyline views, kitchen bites, hookah, Wednesday Happy Hour, and late-night DJs.",
+    "Midtown Houston's indoor-outdoor rooftop lounge and event venue at 606 Dennis St. Open Wednesday through Sunday for Downtown skyline views, kitchen plates, VIP sections, and late-night DJs.",
   path: '/',
   useAbsoluteTitle: true,
 })

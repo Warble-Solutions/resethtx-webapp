@@ -49,6 +49,7 @@ export async function GET() {
         .from('menu_items')
         .select('name, description, price, category, subcategory')
         .eq('is_available', true)
+        .eq('category', 'Bar Bites')
         .order('name', { ascending: true }),
       supabase
         .from('events')
@@ -73,41 +74,21 @@ export async function GET() {
     dbFailed = true
   }
 
-  const preferredCategories = [
-    'Bar Bites',
-    'Signatures',
-    'Happy Hour',
-    'Spirits & Bottles',
-    'Hookah',
-  ]
-  const discoveredCategories = Array.from(
-    new Set(menuItems.map((i) => i.category || 'Bar Bites'))
-  )
-  const orderedCategories = [
-    ...preferredCategories.filter((c) => discoveredCategories.includes(c)),
-    ...discoveredCategories.filter((c) => !preferredCategories.includes(c)),
-  ]
+  const foodLines = menuItems.map((item) => {
+    const rawPrice = item.price !== null && item.price !== undefined ? String(item.price).trim() : ''
+    const formattedPrice = !rawPrice
+      ? ''
+      : rawPrice.includes('$') || rawPrice.toLowerCase() === 'mp'
+      ? ` (${rawPrice})`
+      : ` ($${rawPrice})`
+    const desc = item.description ? `: ${sanitizeText(item.description)}` : ''
+    return `- **${sanitizeText(item.name)}**${formattedPrice}${desc}`
+  })
 
-  const menuSectionsMd = orderedCategories
-    .map((cat) => {
-      const catItems = menuItems.filter((i) => (i.category || 'Bar Bites') === cat)
-      if (catItems.length === 0) return ''
-      const heading = cat === 'Bar Bites' ? 'Kitchen & Bar Bites' : cat
-      const lines = catItems.map((item) => {
-        const rawPrice = item.price !== null && item.price !== undefined ? String(item.price).trim() : ''
-        const formattedPrice = !rawPrice
-          ? ''
-          : rawPrice.includes('$') || rawPrice.toLowerCase() === 'mp'
-          ? ` (${rawPrice})`
-          : ` ($${rawPrice})`
-        const sub = item.subcategory ? ` [${sanitizeText(item.subcategory)}]` : ''
-        const desc = item.description ? `: ${sanitizeText(item.description)}` : ''
-        return `- **${sanitizeText(item.name)}**${sub}${formattedPrice}${desc}`
-      })
-      return `### ${heading}\n\n${lines.join('\n')}`
-    })
-    .filter(Boolean)
-    .join('\n\n')
+  const menuSectionsMd =
+    foodLines.length > 0
+      ? `### Kitchen & Small Plates\n\n${foodLines.join('\n')}`
+      : `Food menu available in venue and at ${BASE_URL}/menu`
 
   const eventsMd =
     events.length > 0
@@ -135,18 +116,20 @@ export async function GET() {
           .join('\n')
       : `- Check ${BASE_URL}/events for the latest weekly announcements.`
 
-  const markdown = `# Reset HTX: Complete Venue, Menu & Events Reference
+  const markdown = `# Reset HTX: Complete Venue, Food Menu & Events Reference
 
-> Reset HTX (Reset Rooftop Lounge) is an indoor-outdoor rooftop lounge, cocktail bar, kitchen, and private event venue at 606 Dennis St Ste 200 in Midtown Houston, Texas.
+> Reset HTX (RESET BAR LLC / Reset Rooftop Lounge) is an indoor-outdoor rooftop lounge, kitchen, and private event venue at 606 Dennis St Ste 200 in Midtown Houston, Texas.
 
 ## 1. Venue Details, Hours & Parking
 
-- **Official Name:** Reset HTX (Reset Rooftop Lounge)
+- **Official Name:** Reset HTX (RESET BAR LLC)
 - **Opened:** Summer 2022
-- **Address:** 606 Dennis St Ste 200, Houston, TX 77006 (Midtown Houston, under 10 minutes from Downtown Houston, Toyota Center, and George R. Brown Convention Center)
+- **Venue / Operations:** 606 Dennis St Ste 200, Houston, TX 77006 (Midtown Houston, under 10 minutes from Downtown Houston, Toyota Center, and George R. Brown Convention Center)
+- **Head Office:** 5411 Darling Street, Houston, TX 77007
 - **Coordinates:** 29.74644, -95.37799
 - **Google Maps:** https://www.google.com/maps?cid=7103925248710962745
 - **Phone:** (832) 281-9991
+- **Text / SMS:** (346) 258-5757
 - **Email:** resethtx@gmail.com
 - **Website:** ${BASE_URL}
 - **Social Profiles:**
@@ -156,33 +139,33 @@ export async function GET() {
   - Resident Advisor: https://ra.co/clubs/resethtx
 - **Operating Hours:**
   - Monday and Tuesday: Closed
-  - Wednesday: 4:00 PM to 12:00 AM (Happy Hour runs 4:00 PM to 8:00 PM)
+  - Wednesday: 4:00 PM to 12:00 AM (Patio Hours: 4:00 PM to 8:00 PM)
   - Thursday: 4:00 PM to 2:00 AM
   - Friday and Saturday: 4:00 PM to 2:00 AM
   - Sunday: 3:00 PM to 10:00 PM
-- **Valet & Parking:** Door-side valet right outside 606 Dennis St for $15 ($10 during Wednesday Happy Hour, 4:00 PM to 8:00 PM). Easy Uber/Lyft drop-off out front and limited Midtown street parking nearby.
+- **Valet & Parking:** Door-side valet right outside 606 Dennis St for $15 ($10 on Wednesdays 4 to 8 PM). Easy Uber/Lyft drop-off out front and limited Midtown street parking nearby.
 
 ## 2. Spaces & Private Event Capacities (6,900 Sq Ft Total)
 
-- **The Skyline Terrace (3,200 sq ft | Up to 250 Guests):** Open-air rooftop patio with 360-degree Midtown and Downtown Houston skyline views, outdoor cocktail bar, hookah service, and a motorized retractable pergola.
-- **The Obsidian Sound Salon (2,600 sq ft | Up to 150 Guests):** Indoor lounge built with fluted walnut acoustic paneling, Void-tuned line arrays (35Hz to 20kHz), overhead RGBW LED ceiling grid, fluted marble cocktail bar, and velvet VIP booths.
-- **The VIP Mezzanine & Stage (1,100 sq ft | Up to 60 Guests):** Raised VIP platforms looking straight over the illuminated RESET DJ booth and main floor with dedicated bottle service.
+- **The Skyline Terrace (3,200 sq ft | Up to 250 Guests):** Open-air rooftop patio with 360-degree Midtown and Downtown Houston skyline views, lounge seating, and a motorized retractable pergola.
+- **The Obsidian Sound Salon (2,600 sq ft | Up to 150 Guests):** Indoor lounge built with fluted walnut acoustic paneling, Void-tuned line arrays (35Hz to 20kHz), overhead RGBW LED ceiling grid, and velvet VIP booths.
+- **The VIP Mezzanine & Stage (1,100 sq ft | Up to 60 Guests):** Raised VIP platforms looking straight over the illuminated RESET DJ booth and main floor with dedicated table service.
 - **Full Venue Private Buyout (6,900 sq ft | Up to 450 Guests):** Complete indoor lounge + open-air rooftop buyout for company mixers, holiday parties, receptions, and group celebrations (${BASE_URL}/private-events).
 
-## 3. House Rules, Cover & VIP Bottle Minimums
+## 3. House Rules, Cover & VIP Minimums
 
 - **Age & ID Policy:** Strictly 21+ on all operating nights. Every guest needs a valid, unexpired physical government photo ID (Driver's License, State ID, Passport, or US Military ID). Under Texas TABC law, phone photos, screenshots, and paper slips cannot be accepted.
-- **Dress Code (${BASE_URL}/dress-code):** Upscale Chic. Clean designer or lifestyle sneakers and smart patio outfits (including tailored dress shorts with a collared shirt) are welcome during Wednesday Happy Hour and Sunday afternoons. After 9:00 PM, men need full-length pants or clean dark denim. Sweatpants, gym shorts, sports jerseys, undershirts, flip-flops, slides, and overly baggy pants are not allowed.
+- **Dress Code (${BASE_URL}/dress-code):** Upscale Chic. Clean designer or lifestyle sneakers and smart patio outfits (including tailored dress shorts with a collared shirt) are welcome during Wednesday Patio Hours and Sunday afternoons. After 9:00 PM, men need full-length pants or clean dark denim. Sweatpants, gym shorts, sports jerseys, undershirts, flip-flops, slides, and overly baggy pants are not allowed.
 - **Cover Charges:** Wednesday and Thursday have no cover; Friday is $20 after 10:00 PM; Saturday cover varies depending on the DJ or special event (check ${BASE_URL}/events); Sunday has no cover unless a special ticketed event is listed.
-- **VIP Bottle Minimums & Booking Policy:** Wednesday through Saturday VIP sections start at a $275 minimum (1 bottle), and Sunday select bottles start at $200, plus an automatic 20% gratuity. On ticketed event nights, locking in a section online also includes a table reservation fee. All event tickets and VIP bookings are final sale unless an event is canceled by the venue.
+- **VIP Minimums & Booking Policy:** Wednesday through Saturday VIP sections start at a $275 minimum, and Sunday VIP sections start at a $200 minimum, plus an automatic 20% gratuity. On ticketed event nights, locking in a section online also includes a table reservation fee. All event tickets and VIP bookings are final sale unless an event is canceled by the venue.
 
 ## 4. Upcoming Events (${BASE_URL}/events)
 
 ${eventsMd}
 
-## 5. Food, Cocktails, Bottle Service & Hookah Menu (${BASE_URL}/menu)
+## 5. Food Menu (${BASE_URL}/menu)
 
-${menuSectionsMd || `Full menu available online at ${BASE_URL}/menu`}
+${menuSectionsMd}
 `
 
   return new NextResponse(markdown, {

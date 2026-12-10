@@ -15,7 +15,7 @@ const defaultImages: GalleryImage[] = [
   {
     id: '1',
     image_url: '/images/venue/reset-lounge-bar-sweep.webp',
-    alt: 'Indoor Lounge & Marble Cocktail Bar',
+    alt: 'Indoor Lounge Space at Reset HTX',
     category: 'Interior',
   },
   {
@@ -32,9 +32,9 @@ const defaultImages: GalleryImage[] = [
   },
   {
     id: '4',
-    image_url: '/images/venue/reset-cocktail-bar.webp',
-    alt: 'Main Fluted Marble Bar',
-    category: 'Bar',
+    image_url: '/images/venue/reset-sound-salon.webp',
+    alt: 'The Obsidian Sound Salon',
+    category: 'Interior',
   },
   {
     id: '5',
@@ -44,9 +44,9 @@ const defaultImages: GalleryImage[] = [
   },
   {
     id: '6',
-    image_url: '/images/8.png',
-    alt: 'House Cocktails',
-    category: 'Drinks',
+    image_url: '/images/venue/reset-indoor-outdoor-patio.webp',
+    alt: 'Indoor-Outdoor Patio Flow',
+    category: 'Rooftop',
   },
 ]
 
@@ -70,7 +70,7 @@ export default function GalleryContent({ initialImages = [] }: { initialImages?:
             Inside the Venue
           </h2>
           <p className="font-sans text-slate-400 max-w-lg">
-            Photos from our open-air patio, indoor lounge, marble cocktail bar, and weekend DJ sets in Midtown Houston.
+            Photos from our open-air patio, indoor lounge, VIP booths, and weekend DJ sets in Midtown Houston.
           </p>
         </div>
 

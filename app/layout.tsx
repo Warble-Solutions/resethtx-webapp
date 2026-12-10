@@ -32,22 +32,19 @@ import { DEFAULT_OG_ALT, DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/metadata'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Reset HTX | Rooftop Lounge, Cocktails & Nightlife in Midtown Houston",
+    default: "Reset HTX | Rooftop Lounge & Nightlife in Midtown Houston",
     template: "%s | Reset HTX",
   },
   description:
-    "Midtown Houston's indoor-outdoor rooftop lounge and cocktail bar at 606 Dennis St. Open Wednesday through Sunday for Downtown skyline views, kitchen bites, hookah, Wednesday Happy Hour, and late-night DJs.",
+    "Midtown Houston's indoor-outdoor rooftop lounge and event venue at 606 Dennis St. Open Wednesday through Sunday for Downtown skyline views, kitchen plates, VIP sections, and late-night DJs.",
   keywords: [
     "Reset HTX",
     "Reset Rooftop Lounge",
-    "Houston rooftop bar",
+    "Midtown Houston rooftop lounge",
     "Midtown Houston lounge",
-    "cocktails Midtown Houston",
-    "rooftop bar Houston",
-    "happy hour Midtown Houston",
+    "rooftop dining Houston",
     "private event venue Houston",
-    "VIP bottle service Houston",
-    "hookah lounge Midtown Houston",
+    "VIP sections Houston",
     "Houston nightlife",
   ],
   authors: [{ name: "Reset HTX", url: SITE_URL }],
@@ -61,9 +58,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     siteName: "Reset HTX",
     url: "/",
-    title: "Reset HTX | Rooftop Lounge, Cocktails & Nightlife in Midtown Houston",
+    title: "Reset HTX | Rooftop Lounge & Nightlife in Midtown Houston",
     description:
-      "Midtown Houston's indoor-outdoor rooftop lounge and cocktail bar at 606 Dennis St. Downtown skyline views, kitchen bites, hookah, Wednesday Happy Hour, and late-night DJs.",
+      "Midtown Houston's indoor-outdoor rooftop lounge and event venue at 606 Dennis St. Downtown skyline views, kitchen plates, VIP sections, and late-night DJs.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -77,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Reset HTX | Rooftop Lounge & Nightlife in Midtown Houston",
     description:
-      "Downtown Houston skyline views, house cocktails, bar bites, hookah, Wednesday Happy Hour, and late-night DJs at 606 Dennis St Ste 200.",
+      "Downtown Houston skyline views, kitchen plates, VIP sections, and late-night DJs at 606 Dennis St Ste 200.",
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

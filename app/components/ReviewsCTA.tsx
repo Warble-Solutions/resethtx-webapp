@@ -12,7 +12,7 @@ export default function ReviewsCTA({ onOpenReview }: ReviewsCTAProps) {
           Been by <span className="text-[#D4AF37]">Reset lately?</span>
         </h2>
         <p className="text-slate-400 mb-8 max-w-xl mx-auto">
-          Came through for Wednesday Happy Hour, drinks on the patio, or a weekend DJ set? Tell us how your night went.
+          Came through for Wednesday Patio Hours, sunset views on the rooftop, or a weekend DJ set? Tell us how your night went.
         </p>
         <button
           onClick={onOpenReview}

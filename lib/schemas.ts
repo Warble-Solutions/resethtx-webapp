@@ -11,12 +11,12 @@ export function getLocalBusinessSchema() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['BarOrPub', 'Restaurant', 'NightClub', 'EventVenue'],
+        '@type': ['Restaurant', 'NightClub', 'EventVenue'],
         '@id': `${BASE_URL}/#venue`,
         name: 'Reset HTX',
         alternateName: ['Reset Rooftop Lounge', 'Reset Rooftop & Lounge Houston'],
         description:
-          'Indoor-outdoor rooftop lounge, kitchen, cocktail bar, and private event venue at 606 Dennis St in Midtown Houston, featuring open-air Downtown skyline views, Void-tuned sound, Wednesday Happy Hour, hookah, and weekend DJs.',
+          'Indoor-outdoor rooftop lounge, kitchen, and private event venue at 606 Dennis St in Midtown Houston, featuring open-air Downtown skyline views, Void-tuned sound, VIP sections, and weekend DJs.',
         url: BASE_URL,
         foundingDate: '2022',
         logo: {
@@ -49,14 +49,13 @@ export function getLocalBusinessSchema() {
         priceRange: '$$',
         currenciesAccepted: 'USD',
         paymentAccepted: 'Cash, Credit Card',
-        servesCuisine: ['American', 'Small Plates', 'Shareable Bar Bites', 'Cocktails'],
+        servesCuisine: ['American', 'Small Plates', 'Shareable Kitchen Plates'],
         hasMenu: {
           '@id': `${BASE_URL}/menu#menu`,
         },
         acceptsReservations: true,
         maximumAttendeeCapacity: 450,
         publicAccess: true,
-        smokingAllowed: true,
         address: {
           '@type': 'PostalAddress',
           streetAddress: '606 Dennis St Ste 200',
@@ -100,9 +99,8 @@ export function getLocalBusinessSchema() {
           { '@type': 'LocationFeatureSpecification', name: 'Open-Air Rooftop Skyline Terrace', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Motorized Retractable Pergola', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Void-Tuned Sound System', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'VIP Bottle Service & Mezzanine Sections', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Hookah Service', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Door Valet Parking ($15 / $10 Wednesday Happy Hour)', value: true },
+          { '@type': 'LocationFeatureSpecification', name: 'VIP Sections & Mezzanine Seating', value: true },
+          { '@type': 'LocationFeatureSpecification', name: 'Door Valet Parking ($15 / $10 Wednesdays 4-8 PM)', value: true },
           { '@type': 'LocationFeatureSpecification', name: 'Full A/V, DJ Booth & Event Lighting', value: true },
           { '@type': 'LocationFeatureSpecification', name: '21+ Venue', value: true },
         ],
@@ -111,31 +109,31 @@ export function getLocalBusinessSchema() {
             '@type': 'Place',
             name: 'The Skyline Terrace',
             description:
-              '3,200 sq ft open-air rooftop terrace with Midtown and Downtown Houston skyline views, patio bar, and a motorized retractable pergola.',
+              '3,200 sq ft open-air rooftop terrace with Midtown and Downtown Houston skyline views, lounge seating, and a motorized retractable pergola.',
             maximumAttendeeCapacity: 250,
           },
           {
             '@type': 'Place',
             name: 'The Obsidian Sound Salon',
             description:
-              '2,600 sq ft indoor lounge with fluted wood acoustic treatment, Void-tuned sound, marble cocktail bar, and velvet VIP booths.',
+              '2,600 sq ft indoor lounge with fluted wood acoustic treatment, Void-tuned sound, custom lighting, and velvet VIP booths.',
             maximumAttendeeCapacity: 150,
           },
           {
             '@type': 'Place',
             name: 'The VIP Mezzanine & Stage',
             description:
-              '1,100 sq ft raised VIP platforms overlooking the DJ booth and main floor with dedicated bottle service.',
+              '1,100 sq ft raised VIP platforms overlooking the DJ booth and main floor with dedicated table service.',
             maximumAttendeeCapacity: 60,
           },
         ],
         knowsAbout: [
           'Rooftop Lounge & Nightlife in Midtown Houston',
-          'House Cocktails & Small-Batch Agave Spirits',
-          'VIP Bottle Service & Event Table Reservations',
+          'Rooftop Dining & Shareable Kitchen Plates',
+          'VIP Sections & Event Table Reservations',
           'Corporate Event Buyouts & Private Rooftop Venue Rentals',
           'Void Club Sound & Live Houston DJ Lineups',
-          'Wednesday Rooftop Happy Hour & Hookah in Houston',
+          'Wednesday Patio Hours in Midtown Houston',
         ],
         potentialAction: {
           '@type': 'ReserveAction',
@@ -179,7 +177,7 @@ export const HOMEPAGE_FAQS = [
   {
     question: "What are Reset HTX's hours?",
     answer:
-      'We are open Wednesday through Sunday at 606 Dennis St in Midtown Houston: Wednesday 4:00 PM to 12:00 AM (Happy Hour runs 4:00 PM to 8:00 PM), Thursday through Saturday 4:00 PM to 2:00 AM, and Sunday 3:00 PM to 10:00 PM. We are closed Monday and Tuesday.',
+      'We are open Wednesday through Sunday at 606 Dennis St in Midtown Houston: Wednesday 4:00 PM to 12:00 AM (Patio Hours 4:00 PM to 8:00 PM), Thursday through Saturday 4:00 PM to 2:00 AM, and Sunday 3:00 PM to 10:00 PM. We are closed Monday and Tuesday.',
   },
   {
     question: 'What is the dress code and age requirement?',
@@ -187,14 +185,14 @@ export const HOMEPAGE_FAQS = [
       'Reset HTX is strictly 21+ with a physical government-issued ID required at the door. Our dress code is Upscale Chic: clean lifestyle sneakers and smart casual patio outfits are welcome early in the evening, and gentlemen need full-length pants or dark denim after 9:00 PM. Athletic gear, gym shoes, flip-flops, and overly baggy clothes are not allowed.',
   },
   {
-    question: 'How do VIP tables and bottle minimums work?',
+    question: 'How do VIP tables and section minimums work?',
     answer:
-      'VIP table minimums start at $275 (1 bottle) Wednesday through Saturday and $200 on Sundays, plus 20% gratuity. On ticketed event nights, locking in your section online also includes a table reservation fee. All ticket and table bookings are final sale.',
+      'VIP sections start at a $275 minimum Wednesday through Saturday and a $200 minimum on Sundays, plus 20% gratuity. On ticketed event nights, locking in your section online also includes a table reservation fee. All ticket and table bookings are final sale.',
   },
   {
     question: 'Where do I park, and can I book a private event?',
     answer:
-      'Valet parking is right outside our front door at 606 Dennis St for $15, or $10 during Wednesday Happy Hour from 4:00 PM to 8:00 PM. We also host birthdays, company mixers, and full rooftop buyouts for 10 to 450 guests across 6,900 sq ft.',
+      'Valet parking is right outside our front door at 606 Dennis St for $15, or $10 on Wednesdays 4 to 8 PM. We also host birthdays, company mixers, and full rooftop buyouts for 10 to 450 guests across 6,900 sq ft.',
   },
 ]
 
@@ -210,9 +208,9 @@ export const DRESS_CODE_FAQS = [
       'Clean fitted caps worn forward and dress hats like fedoras are fine early on. Backwards sports caps, beanies, skull caps, and durags are not allowed during nightlife hours.',
   },
   {
-    question: 'Are shorts allowed during Happy Hour or daytime sets?',
+    question: 'Are shorts allowed during early patio hours or daytime sets?',
     answer:
-      'Yes. Neat tailored shorts with a collared shirt are welcome during Wednesday Happy Hour (4:00 PM to 8:00 PM) and Sunday afternoons. After 9:00 PM, men need full-length pants or dark jeans.',
+      'Yes. Neat tailored shorts with a collared shirt are welcome during Wednesday Patio Hours (4:00 PM to 8:00 PM) and Sunday afternoons. After 9:00 PM, men need full-length pants or dark jeans.',
   },
   {
     question: 'What happens if someone in my group is out of dress code?',
@@ -260,19 +258,7 @@ export function getMenuSchema(
     image_url?: string | null
   }>
 ) {
-  const sectionOrder = ['Bar Bites', 'Signatures', 'Happy Hour', 'Spirits & Bottles', 'Hookah']
-  const grouped = new Map<string, typeof items>()
-
-  for (const item of items) {
-    const cat = item.category || 'Bar Bites'
-    if (!grouped.has(cat)) grouped.set(cat, [])
-    grouped.get(cat)!.push(item)
-  }
-
-  const orderedCategories = [
-    ...sectionOrder.filter((c) => grouped.has(c)),
-    ...Array.from(grouped.keys()).filter((c) => !sectionOrder.includes(c)),
-  ]
+  const foodItems = items.filter((item) => !item.category || item.category === 'Bar Bites')
 
   const parseNumericPrice = (raw: string | number | null | undefined): string | null => {
     if (raw === null || raw === undefined) return null
@@ -287,35 +273,37 @@ export function getMenuSchema(
     '@context': 'https://schema.org',
     '@type': 'Menu',
     '@id': `${BASE_URL}/menu#menu`,
-    name: 'Reset HTX Rooftop Lounge & Kitchen Menu',
+    name: 'Reset HTX Food Menu',
     description:
-      'Shareable bar bites, house cocktails, Wednesday Happy Hour specials, bottle service packages, and hookah at Reset HTX in Midtown Houston.',
+      'Shareable kitchen plates and rooftop dining at Reset HTX in Midtown Houston. Full menu available in venue.',
     url: `${BASE_URL}/menu`,
     inLanguage: 'en-US',
     mainEntityOfPage: `${BASE_URL}/menu`,
-    hasMenuSection: orderedCategories.map((category) => ({
-      '@type': 'MenuSection',
-      name: category === 'Bar Bites' ? 'Kitchen & Bar Bites' : category,
-      hasMenuItem: (grouped.get(category) || []).map((item) => {
-        const numericPrice = parseNumericPrice(item.price)
-        return {
-          '@type': 'MenuItem',
-          name: item.name,
-          ...(item.description ? { description: item.description } : {}),
-          ...(item.image_url ? { image: toAbsoluteUrl(item.image_url) } : {}),
-          ...(numericPrice
-            ? {
-                offers: {
-                  '@type': 'Offer',
-                  price: numericPrice,
-                  priceCurrency: 'USD',
-                  availability: 'https://schema.org/InStock',
-                },
-              }
-            : {}),
-        }
-      }),
-    })),
+    hasMenuSection: [
+      {
+        '@type': 'MenuSection',
+        name: 'Kitchen & Small Plates',
+        hasMenuItem: foodItems.map((item) => {
+          const numericPrice = parseNumericPrice(item.price)
+          return {
+            '@type': 'MenuItem',
+            name: item.name,
+            ...(item.description ? { description: item.description } : {}),
+            ...(item.image_url ? { image: toAbsoluteUrl(item.image_url) } : {}),
+            ...(numericPrice
+              ? {
+                  offers: {
+                    '@type': 'Offer',
+                    price: numericPrice,
+                    priceCurrency: 'USD',
+                    availability: 'https://schema.org/InStock',
+                  },
+                }
+              : {}),
+          }
+        }),
+      },
+    ],
   }
 }
 
@@ -395,7 +383,7 @@ export function getEventSchema(event: {
       : [`${BASE_URL}/images/venue/reset-lounge-bar-sweep.webp`],
     description:
       cleanDescription ||
-      `Live DJs, cocktails, and rooftop views for ${event.title} (${event.category || 'Nightlife'}) at Reset HTX in Midtown Houston.`,
+      `Live DJs, kitchen plates, and rooftop views for ${event.title} (${event.category || 'Nightlife'}) at Reset HTX in Midtown Houston.`,
     offers: {
       '@type': 'Offer',
       price: effectivePrice.toFixed(2),
@@ -452,7 +440,7 @@ export function getPrivateEventsServiceSchema() {
       name: 'Houston',
     },
     description:
-      'Private sections, company mixers, birthday celebrations, and full rooftop buyouts for 10 to 450 guests across 6,900 sq ft at Reset HTX (606 Dennis St Ste 200, Midtown Houston), with Downtown skyline views, catering, full bar, Void sound, DJ booth, and door valet.',
+      'Private sections, company mixers, birthday celebrations, and full rooftop buyouts for 10 to 450 guests across 6,900 sq ft at Reset HTX (606 Dennis St Ste 200, Midtown Houston), with Downtown skyline views, catering, custom packages, Void sound, DJ booth, and door valet.',
     audience: {
       '@type': 'Audience',
       audienceType: 'Corporate Event Planners, Private Celebrations, Adults 21+',

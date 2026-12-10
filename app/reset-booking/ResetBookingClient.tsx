@@ -58,7 +58,7 @@ export default function ResetBookingClient({
             </span>
           </h1>
           <p className="text-slate-400 text-lg max-w-xl mx-auto">
-            Pick a date below to see what is on and grab event tickets, free RSVPs, or a VIP bottle table.
+            Pick a date below to see what is on and grab event tickets, free RSVPs, or a VIP table.
           </p>
         </div>
 
@@ -190,7 +190,7 @@ export default function ResetBookingClient({
                 <p className="text-slate-400 text-sm mb-3 leading-relaxed">
                   {eventInfo.events.length > 1
                     ? `${eventInfo.events.length} events are on the schedule for this date. Open below to grab tickets, free RSVPs, or a VIP section.`
-                    : 'Open below to grab tickets, get on the free RSVP list, or reserve a VIP bottle table.'}
+                    : 'Open below to grab tickets, get on the free RSVP list, or reserve a VIP table.'}
                 </p>
                 <ul className="mb-6 space-y-1">
                   {eventInfo.events.map((ev) => (

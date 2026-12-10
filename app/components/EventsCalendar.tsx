@@ -119,7 +119,7 @@ export default function EventsCalendar({
             <span className="text-[#D4AF37]">Night Out</span>
           </h2>
           <p className="text-slate-400 mt-6 mb-10 leading-relaxed max-w-sm font-sans hidden md:block">
-            See what is coming up at Reset HTX, from Wednesday Happy Hour and Sunday R&amp;B to Friday and Saturday night DJs. Pick a date on the calendar to grab tickets or book a table.
+            See what is coming up at Reset HTX, from Wednesday Patio Hours and Sunday R&amp;B to Friday and Saturday night DJs. Pick a date on the calendar to grab tickets or book a table.
           </p>
 
           <div className="space-y-4 font-sans mb-8 lg:mb-0">

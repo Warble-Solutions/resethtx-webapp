@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/metadata';
 export const metadata: Metadata = buildPageMetadata({
     title: 'Frequently Asked Questions: Hours, VIP Tables & Valet',
     description:
-        'Quick answers about visiting Reset HTX in Midtown Houston: weekly hours, Wednesday Happy Hour, $275 and $200 VIP bottle minimums, $15 door valet, 21+ ID rules, and dress code.',
+        'Quick answers about visiting Reset HTX in Midtown Houston: weekly hours, Wednesday Patio Hours, $275 and $200 VIP section minimums, $15 door valet, 21+ ID rules, and dress code.',
     path: '/faq',
 });
 

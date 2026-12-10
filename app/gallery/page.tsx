@@ -8,7 +8,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
   title: 'Photo Gallery: Rooftop Patio, Lounge & Nightlife',
   description:
-    'Photos from inside Reset HTX in Midtown Houston, including our open-air Skyline Terrace, marble cocktail bar, VIP booths, and weekend DJ nights.',
+    'Photos from inside Reset HTX in Midtown Houston, including our open-air Skyline Terrace, indoor lounge, VIP booths, and weekend DJ nights.',
   path: '/gallery',
 })
 

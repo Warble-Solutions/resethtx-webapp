@@ -10,11 +10,11 @@ export default function ExclusiveAccess() {
     const cards = [
         {
             id: 1,
-            title: 'VIP BOTTLE SERVICE',
-            description: 'Raised VIP booths and dedicated bottle service for your group, starting at $275 Wed to Sat and $200 on Sundays.',
+            title: 'VIP SECTIONS',
+            description: 'Raised VIP booths and dedicated table service for your group, starting at $275 Wed to Sat and $200 on Sundays.',
             icon: <Crown className="w-5 h-5 text-black" />,
             buttonText: 'BOOK A SECTION',
-            image: '/images/event-1.jpg',
+            image: '/images/venue/reset-vip-platforms.webp',
         },
         {
             id: 2,
@@ -27,10 +27,10 @@ export default function ExclusiveAccess() {
         {
             id: 3,
             title: 'CORPORATE EVENTS',
-            description: 'Host 10 to 450 guests minutes from Downtown Houston with skyline patio views, catering, full bar, A/V, and door valet.',
+            description: 'Host 10 to 450 guests minutes from Downtown Houston with skyline patio views, catering, A/V, and door valet.',
             icon: <Briefcase className="w-5 h-5 text-black" />,
             buttonText: 'INQUIRE FOR GROUPS',
-            image: '/images/venue/reset-cocktail-bar.webp',
+            image: '/images/venue/reset-sound-salon.webp',
         }
     ]
 

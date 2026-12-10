@@ -115,7 +115,7 @@ export default function TableSelectionModal({ isOpen, onClose, eventId, date, sh
                             <div>
                                 <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-1">Reservation Fee Required</h4>
                                 <p className="text-slate-400 text-sm leading-relaxed">
-                                    Table bookings require a reservation fee: <strong className="text-white">$75 for Table Tops</strong> and <strong className="text-white">$100 for all other sections</strong> (Lounge, Dance Floor, DJ Booth, Patio). This fee secures your spot and does not go towards your tab. Additionally, all table reservations require a <strong className="text-white">minimum purchase of 1 bottle</strong>.
+                                    Table bookings require a reservation fee: <strong className="text-white">$75 for Table Tops</strong> and <strong className="text-white">$100 for all other sections</strong> (Lounge, Dance Floor, DJ Booth, Patio). This fee secures your spot and does not go towards your tab. Additionally, all table reservations carry a <strong className="text-white">VIP section minimum</strong> at the venue.
                                 </p>
                             </div>
                         </div>

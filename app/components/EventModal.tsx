@@ -210,7 +210,7 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
                 </div>
 
                 <p className="text-slate-400 leading-relaxed mb-10 max-w-md">
-                    {ev.description || "Live DJs, cocktails, hookah, and rooftop views at Reset HTX in Midtown Houston."}
+                    {ev.description || "Live DJs, kitchen plates, VIP tables, and rooftop views at Reset HTX in Midtown Houston."}
                 </p>
 
                 {/* Grid of buttons */}

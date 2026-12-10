@@ -22,7 +22,7 @@ export default function DressCodeClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   const encouragedLadies = [
-    'Cocktail dresses, midi or evening dresses, and sharp jumpsuits',
+    'Evening dresses, midi dresses, and sharp jumpsuits',
     'Matching two-piece sets, tailored separates, and dressy tops',
     'Tailored trousers, clean dark denim, and evening skirts',
     'Heels, dress sandals, ankle boots, or clean designer sneakers',
@@ -182,7 +182,7 @@ export default function DressCodeClient() {
             </div>
 
             <p className="text-zinc-300 text-sm font-sans mb-7 font-light leading-relaxed">
-              Think date-night or sharp cocktail-bar attire. Personal style is always welcome as long as the look is clean and put-together.
+              Think date-night or sharp upscale lounge attire. Personal style is always welcome as long as the look is clean and put-together.
             </p>
 
             <div className="space-y-6">
@@ -307,7 +307,7 @@ export default function DressCodeClient() {
               </div>
               <div>
                 <span className="text-[10px] uppercase font-mono tracking-widest text-amber-400">
-                  WED HAPPY HOUR 4 PM TO 8 PM • SUN AFTERNOON
+                  WED PATIO HOURS 4 PM TO 8 PM • SUN AFTERNOON
                 </span>
                 <h3 className="font-heading text-xl font-bold uppercase text-white">
                   Sunset Patio Hours
@@ -337,7 +337,7 @@ export default function DressCodeClient() {
               </div>
             </div>
             <p className="text-zinc-300 text-xs sm:text-sm font-sans leading-relaxed font-light mb-5">
-              After 9:00 PM, full evening dress code kicks in. Men need full-length pants, chinos, or clean dark denim (no shorts at night), and cocktail or dressy evening looks are the norm across the room.
+              After 9:00 PM, full evening dress code kicks in. Men need full-length pants, chinos, or clean dark denim (no shorts at night), and dressy evening looks are the norm across the room.
             </p>
             <div className="p-3.5 rounded-xl bg-black/50 border border-[#D4AF37]/20 text-xs text-zinc-300 font-sans">
               <strong className="text-[#D4AF37] font-medium">Required after 9 PM:</strong> Full-length pants or dark jeans for men and evening attire.

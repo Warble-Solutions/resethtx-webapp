@@ -155,7 +155,7 @@ export default function EventDetailClient({ event }: EventDetailProps) {
               </h2>
               <div className="space-y-4 text-zinc-300 font-sans leading-relaxed text-sm sm:text-base whitespace-pre-line">
                 {event.description ||
-                  `Join us at Reset HTX in Midtown Houston for ${event.title}, with open-air Downtown skyline views, Void sound, house cocktails, hookah, and VIP bottle service.`}
+                  `Join us at Reset HTX in Midtown Houston for ${event.title}, with open-air Downtown skyline views, Void sound, kitchen plates, and VIP tables.`}
               </div>
             </div>
 

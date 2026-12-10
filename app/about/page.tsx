@@ -8,7 +8,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
   title: 'About the Venue, Rooftop Spaces & Sound',
   description:
-    'Get to know Reset HTX at 606 Dennis St in Midtown Houston, home to our 3,200 sq ft Skyline Terrace, Void-tuned Obsidian Sound Salon, VIP Mezzanine, and house cocktail bar.',
+    'Get to know Reset HTX at 606 Dennis St in Midtown Houston, home to our 3,200 sq ft Skyline Terrace, Void-tuned Obsidian Sound Salon, VIP Mezzanine, and rooftop kitchen.',
   path: '/about',
 })
 

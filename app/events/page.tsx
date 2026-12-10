@@ -8,7 +8,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
   title: 'Events Calendar, DJ Lineups & RSVPs in Midtown Houston',
   description:
-    'See what is coming up at Reset HTX in Midtown Houston. Browse weekly House, R&B, Afrobeats, and Latin DJ nights, Wednesday Happy Hour, free RSVPs, and VIP table bookings.',
+    'See what is coming up at Reset HTX in Midtown Houston. Browse weekly House, R&B, Afrobeats, and Latin DJ nights, Wednesday Patio Hours, free RSVPs, and VIP table bookings.',
   path: '/events',
 })
 

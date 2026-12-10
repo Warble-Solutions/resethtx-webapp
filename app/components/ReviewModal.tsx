@@ -110,7 +110,7 @@ export default function ReviewModal({ isOpen, onClose }: ReviewModalProps) {
               />
 
               <textarea
-                placeholder="What stood out about the drinks, music, or service?"
+                placeholder="What stood out about the food, music, or service?"
                 value={review}
                 onChange={(e) => setReview(e.target.value)}
                 required

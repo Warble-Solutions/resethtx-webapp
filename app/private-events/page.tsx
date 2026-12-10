@@ -7,7 +7,7 @@ import { buildPageMetadata } from '@/lib/metadata'
 export const metadata: Metadata = buildPageMetadata({
     title: 'Private Events, Corporate Mixers & Rooftop Buyouts (10 to 450 Guests)',
     description:
-        'Book a private section or full rooftop buyout for 10 to 450 guests at Reset HTX in Midtown Houston, with Downtown skyline views, catering, full bar, DJ sound, and door valet.',
+        'Book a private section or full rooftop buyout for 10 to 450 guests at Reset HTX in Midtown Houston, with Downtown skyline views, catering, custom packages, DJ sound, and door valet.',
     path: '/private-events',
 })
 

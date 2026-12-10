@@ -73,9 +73,9 @@ export default function HeroCarousel({ events }: HeroCarouselProps) {
     title: 'RESET ROOFTOP LOUNGE',
     subtitle: '606 Dennis St · Midtown Houston',
     description:
-      'Open-air Downtown skyline views, house cocktails, kitchen bites, hookah, and Houston DJs Wednesday through Sunday.',
+      'Open-air Downtown skyline views, kitchen plates, VIP sections, and Houston DJs Wednesday through Sunday.',
     image_url: '/images/reset.jpeg',
-    buttonText: 'View Menu',
+    buttonText: 'View Food Menu',
     buttonLink: '/menu',
   }
 
@@ -136,7 +136,7 @@ export default function HeroCarousel({ events }: HeroCarouselProps) {
       {/* Persistent semantic H1 when carousel rotates past slide 0 */}
       {currentIndex !== 0 && (
         <h1 className="sr-only">
-          Reset HTX Rooftop Lounge, Cocktails &amp; Nightlife in Midtown Houston
+          Reset HTX Rooftop Lounge &amp; Nightlife in Midtown Houston
         </h1>
       )}
 

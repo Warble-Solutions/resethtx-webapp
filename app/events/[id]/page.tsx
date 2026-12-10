@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     const description =
         cleanDbDescription ||
-        `Get tickets, free RSVPs, or VIP bottle tables for ${event.title} on ${formattedDate} at Reset HTX Rooftop Lounge in Midtown Houston.`
+        `Get tickets, free RSVPs, or VIP tables for ${event.title} on ${formattedDate} at Reset HTX Rooftop Lounge in Midtown Houston.`
 
     return buildPageMetadata({
         title: `${event.title} (${formattedDate}) in Midtown Houston`,

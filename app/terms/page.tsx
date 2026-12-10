@@ -29,7 +29,7 @@ export default function TermsPage() {
               1. Tickets, VIP Tables &amp; Refund Policy
             </h2>
             <p>
-              All event ticket purchases and online VIP table reservations are final sale. We do not issue refunds, credits, or date changes unless an event is canceled by Reset HTX. If an event is moved to a new date, your existing ticket or table booking carries over automatically. On ticketed event nights, online VIP bookings cover your section reservation fee, while bottle minimums ($275 Wednesday through Saturday, $200 Sunday) and an automatic 20% gratuity are settled at the venue.
+              All event ticket purchases and online VIP table reservations are final sale. We do not issue refunds, credits, or date changes unless an event is canceled by Reset HTX. If an event is moved to a new date, your existing ticket or table booking carries over automatically. On ticketed event nights, online VIP bookings cover your section reservation fee, while VIP section minimums ($275 Wednesday through Saturday, $200 Sunday) and an automatic 20% gratuity are settled at the venue.
             </p>
           </section>
 

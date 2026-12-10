@@ -81,7 +81,7 @@ export default async function ContactPage() {
                 </a>
               </p>
               <p className="text-slate-500 text-sm font-sans mt-1">
-                Door valet out front ($15 regular, or $10 Wed Happy Hour 4 PM to 8 PM)
+                Door valet out front ($15 regular, or $10 on Wednesdays 4 to 8 PM)
               </p>
               <p className="text-slate-400 text-sm font-sans mt-3">
                 <span className="text-slate-300 font-semibold">Head office:</span> 5411 Darling Street, Houston, TX 77007

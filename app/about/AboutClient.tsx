@@ -6,7 +6,7 @@ import Link from 'next/link'
 import {
   Sparkles,
   Music2,
-  Wine,
+  Utensils,
   HeartHandshake,
   ShieldCheck,
   MapPin,
@@ -42,9 +42,9 @@ const spaces = [
     lighting: '2200K Warm Patio Glow',
     features: [
       'Open 360° views across the Midtown and Downtown Houston skyline',
-      'Full outdoor cocktail bar with patio seating and hookah service',
+      'Spacious open-air patio seating with dedicated table service',
       'Motorized retractable pergola that adjusts when Houston weather shifts',
-      'Perimeter lounge seating built for groups and sunset drinks',
+      'Perimeter lounge seating built for groups and golden hour views',
     ],
     image: '/images/venue/reset-skyline-terrace.webp',
     tag: 'Open-Air Patio',
@@ -52,7 +52,7 @@ const spaces = [
   {
     id: 'salon',
     name: 'The Obsidian Sound Salon',
-    subtitle: 'Indoor lounge built around clear club sound, velvet booths, and our marble bar.',
+    subtitle: 'Indoor lounge built around clear club sound, velvet booths, and custom architecture.',
     badge: 'Indoor Lounge',
     capacity: '150 Guests',
     sqft: '2,600 SQ FT',
@@ -62,7 +62,7 @@ const spaces = [
       'Fluted walnut wall paneling that keeps bass tight without harsh echo',
       'Velvet VIP booths facing the illuminated RESET DJ booth',
       'Overhead LED tube ceiling programmed to move with the music',
-      'Full fluted marble cocktail bar and indoor bottle service prep',
+      'Spacious indoor lounge seating and dedicated host service',
     ],
     image: '/images/venue/reset-sound-salon.webp',
     tag: 'Indoor Sound Room',
@@ -79,7 +79,7 @@ const spaces = [
     features: [
       'Raised sightlines looking straight over the DJ booth and dance floor',
       'Dedicated table servers and security watching your section all night',
-      'Chilled bottle presentations and birthday sparkler service on request',
+      'Custom group celebration setups for birthdays and special occasions',
       'Quick host check-in for pre-booked VIP groups',
     ],
     image: '/images/venue/reset-vip-platforms.webp',
@@ -92,25 +92,25 @@ const milestones = [
     year: '2021',
     season: 'Autumn',
     title: 'The Blueprint on Dennis St',
-    desc: 'Planning started at 606 Dennis St with a simple goal: build a Midtown rooftop where the sound is clean, the drinks are strong, and you actually have room to breathe.',
+    desc: 'Planning started at 606 Dennis St with a simple goal: build a Midtown rooftop where the sound is clean, the food is great, and you actually have room to breathe.',
   },
   {
     year: '2022',
     season: 'Summer',
     title: 'Doors Open in Midtown',
-    desc: 'Reset HTX opened its indoor lounge and open-air rooftop terrace, pairing Void-tuned speakers with a scratch cocktail bar and kitchen.',
+    desc: 'Reset HTX opened its indoor lounge and open-air rooftop terrace, pairing Void-tuned speakers with a rooftop kitchen and spacious lounge.',
   },
   {
     year: '2023',
     season: 'Spring',
     title: 'Weekly Lineups Take Off',
-    desc: 'Wednesday Happy Hour and weekend House, R&B, Afrobeats, and Latin nights turned Reset into a regular midweek and weekend stop for Houston crowds.',
+    desc: 'Wednesday Patio Hours and weekend House, R&B, Afrobeats, and Latin nights turned Reset into a regular midweek and weekend stop for Houston crowds.',
   },
   {
     year: 'Today',
     season: 'Midtown HTX',
     title: 'Five Nights a Week',
-    desc: 'Open Wednesday through Sunday for sunset drinks, hookah, late-night DJs, VIP bottle service, and private rooftop buyouts up to 450 guests.',
+    desc: 'Open Wednesday through Sunday for sunset skyline views, kitchen plates, late-night DJs, VIP sections, and private rooftop buyouts up to 450 guests.',
   },
 ]
 
@@ -118,7 +118,7 @@ const LIGHTING_PRESETS = {
   sunset: {
     label: 'Golden Hour (6 PM)',
     kelvin: '2700K Warm Amber',
-    note: 'Open pergola, sunset skyline light, and warm patio tones for Happy Hour and early drinks.',
+    note: 'Open pergola, sunset skyline light, and warm patio tones for early evening guests.',
     gradient: 'linear-gradient(135deg, rgba(245,158,11,0.28) 0%, rgba(212,175,55,0.14) 55%, rgba(0,0,0,0.7) 100%)',
     border: 'rgba(245,158,11,0.45)',
   },
@@ -215,7 +215,7 @@ export default function AboutClient({
             className="font-sans text-zinc-200 text-xs sm:text-sm md:text-base max-w-xl mx-auto leading-relaxed font-light mb-8"
             style={{ textShadow: '0 2px 10px rgba(0,0,0,0.9)' }}
           >
-            An open-air Midtown rooftop and indoor sound lounge built for good drinks, clear Void audio, and Downtown Houston views.
+            An open-air Midtown rooftop and indoor sound lounge built for kitchen dining, clear Void audio, and Downtown Houston views.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
@@ -249,7 +249,7 @@ export default function AboutClient({
             </a>
             <span className="text-zinc-600">•</span>
             <a href="#sensory" className="hover:text-[#D4AF37] transition-colors">
-              03. Sound &amp; Bar
+              03. Sound &amp; Kitchen
             </a>
             <span className="text-zinc-600">•</span>
             <a href="#chronicle" className="hover:text-[#D4AF37] transition-colors">
@@ -315,7 +315,7 @@ export default function AboutClient({
               </h2>
             </div>
             <p className="text-zinc-400 max-w-md font-sans text-xs sm:text-sm leading-relaxed font-light">
-              &ldquo;We wanted a spot in Midtown where you could grab a sunset cocktail on the patio without shouting, then step inside when the DJ turns the room up.&rdquo;
+              &ldquo;We wanted a spot in Midtown where you could enjoy sunset views on the patio without shouting, then step inside when the DJ turns the room up.&rdquo;
             </p>
           </div>
 
@@ -326,15 +326,15 @@ export default function AboutClient({
               </p>
 
               <p>
-                Most nights out in Houston force a tradeoff: either sit somewhere quiet with decent drinks and zero energy, or pack into a loud club where blown-out speakers make talking impossible.
+                Most nights out in Houston force a tradeoff: either sit somewhere quiet with zero energy, or pack into a loud club where blown-out speakers make talking impossible.
               </p>
 
               <p>
-                We laid out Reset as two connected rooms so you do not have to pick one or the other. Step onto <span className="text-white font-medium">The Skyline Terrace</span> for fresh air, skyline views, and patio hookah, or head inside <span className="text-white font-medium">The Obsidian Sound Salon</span> where fluted wood walls and Void speakers keep the music punchy and clear.
+                We laid out Reset as two connected rooms so you do not have to pick one or the other. Step onto <span className="text-white font-medium">The Skyline Terrace</span> for fresh air, skyline views, and patio dining, or head inside <span className="text-white font-medium">The Obsidian Sound Salon</span> where fluted wood walls and Void speakers keep the music punchy and clear.
               </p>
 
               <p>
-                From Wednesday Happy Hour at 4 PM to packed Friday and Saturday DJ sets, our bar, kitchen, and floor crew run the room the same way every night: warm hospitality, honest pours, and good music.
+                From Wednesday Patio Hours at 4 PM to packed Friday and Saturday DJ sets, our kitchen, hosts, and floor crew run the room the same way every night: warm hospitality, great food, and good music.
               </p>
 
               <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-8">
@@ -359,7 +359,7 @@ export default function AboutClient({
                 <div className="relative h-[420px] sm:h-[480px] w-full rounded-3xl overflow-hidden border border-[#D4AF37]/30 shadow-[0_20px_60px_rgba(0,0,0,0.8)] group">
                   <Image
                     src="/images/venue/reset-lounge-bar-sweep.webp"
-                    alt="Full view of the Reset HTX indoor lounge and fluted marble cocktail bar in Midtown Houston"
+                    alt="Full view of the Reset HTX indoor lounge in Midtown Houston"
                     fill
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -548,7 +548,7 @@ export default function AboutClient({
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. SOUND, DRINKS, LIGHTING & SERVICE */}
+      {/* 4. SOUND, KITCHEN, LIGHTING & SERVICE */}
       {/* ========================================================================= */}
       <section
         id="sensory"
@@ -561,7 +561,7 @@ export default function AboutClient({
               <span>What Sets It Apart</span>
             </div>
             <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold uppercase text-white tracking-tight">
-              Sound, Drinks &amp; Hospitality
+              Sound, Kitchen &amp; Hospitality
             </h2>
             <p className="text-zinc-400 text-xs sm:text-base font-sans mt-4 font-light">
               Four things we pay close attention to every night we open the doors.
@@ -610,47 +610,47 @@ export default function AboutClient({
               </div>
             </div>
 
-            {/* Pillar 2: Bar Program */}
+            {/* Pillar 2: Rooftop Kitchen */}
             <div className="p-8 sm:p-10 rounded-3xl bg-zinc-950 border border-zinc-800/80 hover:border-[#D4AF37]/60 transition-all group flex flex-col justify-between shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37]/5 blur-[90px] pointer-events-none" />
 
               <div>
                 <div className="flex items-center justify-between mb-6">
                   <div className="w-14 h-14 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-black transition-colors">
-                    <Wine className="w-7 h-7" />
+                    <Utensils className="w-7 h-7" />
                   </div>
                   <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest">
-                    02 // THE BAR
+                    02 // THE KITCHEN
                   </span>
                 </div>
 
                 <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-3 group-hover:text-[#D4AF37] transition-colors">
-                  Real Citrus, Clear Ice &amp; Agave
+                  Fresh Kitchen &amp; Shareable Plates
                 </h3>
 
                 <p className="text-zinc-400 text-sm font-sans leading-relaxed font-light mb-6">
-                  Good drinks start with fresh prep: citrus squeezed daily, house syrups, smoked rosemary garnishes, and hand-cut 2x2 crystal ice that keeps your glass cold without watering it down. Our backbar leans heavily into small-batch tequila, mezcal, and cognac.
+                  Our kitchen prepares shareable small plates, sliders, wings, and late-night favorites made fresh to order for your table or group event. Full menu options are available in venue.
                 </p>
 
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="p-3 rounded-xl bg-black/60 border border-white/5">
-                    <div className="text-[#D4AF37] font-bold text-xs uppercase">Hand-Cut</div>
-                    <div className="text-[10px] text-zinc-400 mt-0.5">Crystal 2x2 Ice</div>
+                    <div className="text-[#D4AF37] font-bold text-xs uppercase">Made Fresh</div>
+                    <div className="text-[10px] text-zinc-400 mt-0.5">To-Order Kitchen</div>
                   </div>
                   <div className="p-3 rounded-xl bg-black/60 border border-white/5">
-                    <div className="text-[#D4AF37] font-bold text-xs uppercase">Fresh Prep</div>
-                    <div className="text-[10px] text-zinc-400 mt-0.5">Daily Citrus &amp; Herbs</div>
+                    <div className="text-[#D4AF37] font-bold text-xs uppercase">Shareable</div>
+                    <div className="text-[10px] text-zinc-400 mt-0.5">Small Plates</div>
                   </div>
                   <div className="p-3 rounded-xl bg-black/60 border border-white/5">
-                    <div className="text-[#D4AF37] font-bold text-xs uppercase">Top Shelf</div>
-                    <div className="text-[10px] text-zinc-400 mt-0.5">Agave &amp; Tequila</div>
+                    <div className="text-[#D4AF37] font-bold text-xs uppercase">Group Ready</div>
+                    <div className="text-[10px] text-zinc-400 mt-0.5">Event Catering</div>
                   </div>
                 </div>
               </div>
 
               <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-zinc-400">
-                <span>Three Full Bars</span>
-                <span className="text-[#D4AF37] font-mono">House Cocktails &amp; Bottles</span>
+                <span>Rooftop Kitchen</span>
+                <span className="text-[#D4AF37] font-mono">Full Menu In Venue</span>
               </div>
             </div>
 
@@ -744,7 +744,7 @@ export default function AboutClient({
                   </div>
                   <div className="flex items-center gap-2.5 text-xs text-zinc-300">
                     <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>Door-side valet parking right at 606 Dennis St ($15, or $10 Wed Happy Hour)</span>
+                    <span>Door-side valet parking right at 606 Dennis St ($15, or $10 on Wednesdays 4 to 8 PM)</span>
                   </div>
                 </div>
               </div>
@@ -947,7 +947,7 @@ export default function AboutClient({
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                    <span>Cocktail dresses, jumpsuits, and sharp two-piece sets</span>
+                    <span>Evening dresses, jumpsuits, and sharp two-piece sets</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
@@ -1055,7 +1055,7 @@ export default function AboutClient({
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Car className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
-                    <span>Door Valet: $15 regular, or $10 during Wednesday Happy Hour (4 PM to 8 PM)</span>
+                    <span>Door Valet: $15 regular, or $10 on Wednesdays 4 to 8 PM</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Clock className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
@@ -1085,7 +1085,7 @@ export default function AboutClient({
               href="/faq"
               className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#D4AF37] hover:text-white transition-colors"
             >
-              <span>Have questions about bottle minimums or cover? Read our FAQs</span>
+              <span>Have questions about VIP minimums or cover? Read our FAQs</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -1105,7 +1105,7 @@ export default function AboutClient({
           </div>
 
           <h2 className="text-4xl sm:text-6xl md:text-7xl font-bold uppercase mb-6 tracking-tight font-heading text-white">
-            Come Grab a Drink <br />
+            Spend Your Night <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F6E8B1] to-[#D4AF37]">
               Above Midtown
             </span>
