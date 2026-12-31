@@ -39,6 +39,7 @@ export async function POST(req: Request) {
         const quantity = parseInt(metadata.quantity || '1');
         const userPhone = metadata.userPhone || null;
         const guestDob = metadata.guestDob || metadata.userDob || null;
+        const smsOptIn = metadata.smsOptIn === 'true';
 
         if (!eventId) {
             console.error('Missing eventId in metadata', metadata);
@@ -74,6 +75,10 @@ export async function POST(req: Request) {
                 status: 'paid',
                 payment_intent_id: paymentIntent.id,
                 ticket_type: ticketType,
+                booking_details: {
+                    ...(metadata.tableSelection ? { tableSelection: metadata.tableSelection } : {}),
+                    sms_opt_in: smsOptIn,
+                },
                 booking_ref: bookingRef
             });
 
@@ -130,7 +135,7 @@ export async function POST(req: Request) {
                     guests: quantity.toString(),
                     date: new Date().toISOString().split('T')[0],
                     status: 'confirmed',
-                    special_requests: `Paid via Stripe (${paymentIntent.id})`
+                    special_requests: `Paid via Stripe (${paymentIntent.id}) | SMS Opt-In: ${smsOptIn ? 'Yes' : 'No'}`
                 });
 
             if (reservationError) {

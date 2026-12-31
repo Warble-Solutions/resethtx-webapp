@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import SmsOptInCheckbox from '@/app/components/SmsOptInCheckbox'
 import { submitContactForm } from '@/app/actions/contact'
 
 export default function ContactForm({
@@ -14,6 +15,7 @@ export default function ContactForm({
 }) {
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
+  const [smsOptIn, setSmsOptIn] = useState(false)
   const isMounted = useRef(true)
   const HeadingTag = headingAs
 
@@ -28,6 +30,7 @@ export default function ContactForm({
     setLoading(true)
     const form = event.currentTarget
     const formData = new FormData(form)
+    formData.set('smsOptIn', smsOptIn ? 'true' : 'false')
 
     const result = await submitContactForm(formData)
 
@@ -37,6 +40,7 @@ export default function ContactForm({
     if (result.success) {
       setSuccess(true)
       form.reset()
+      setSmsOptIn(false)
       if (onSuccess) {
         setTimeout(() => {
           onSuccess()
@@ -138,9 +142,12 @@ export default function ContactForm({
               />
             </div>
           </div>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            By providing your phone number, you agree to receive booking-related texts from Reset HTX. Msg &amp; data rates may apply. Reply STOP to opt out.
-          </p>
+          <SmsOptInCheckbox
+            id="contact-sms-opt-in"
+            checked={smsOptIn}
+            onChange={setSmsOptIn}
+            className="pt-1"
+          />
         </div>
 
         <div>

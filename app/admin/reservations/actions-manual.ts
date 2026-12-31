@@ -124,16 +124,22 @@ export async function getGeneralTablesAvailability(date: string) {
 
         const bookedTableIds = new Set(bookings.map(b => b.table_id))
 
-        const tablesWithStatus = tables.map((table: any) => ({
-            id: table.id,
-            name: table.name || `Table ${table.id.slice(0, 4)}`,
-            capacity: table.capacity || 2,
-            price: ((table.category || '').toLowerCase() === 'table top' || (table.name || '').toLowerCase().startsWith('table top')) ? 75 : 100,
-            category: table.category || 'Standard',
-            isBooked: bookedTableIds.has(table.id),
-            x: table.x,
-            y: table.y
-        }))
+        const tablesWithStatus = tables
+            .filter((table: any) => {
+                const cat = (table.category || '').trim().toLowerCase()
+                const name = (table.name || '').trim().toLowerCase()
+                return cat !== 'table top' && !name.startsWith('table top')
+            })
+            .map((table: any) => ({
+                id: table.id,
+                name: table.name || `Table ${table.id.slice(0, 4)}`,
+                capacity: table.capacity || 2,
+                price: 100,
+                category: table.category || 'Standard',
+                isBooked: bookedTableIds.has(table.id),
+                x: table.x,
+                y: table.y
+            }))
 
         return { success: true, tables: tablesWithStatus }
 

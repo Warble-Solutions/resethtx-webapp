@@ -25,10 +25,11 @@ interface PurchaseDetails {
     couponCode?: string
     bookingDetails?: any // NEW
     ticketType?: string // NEW
+    smsOptIn?: boolean
 }
 
 // NOTE: This currently mocks the Stripe integration
-export async function purchaseTickets({ eventId, userName, userEmail, userPhone, userDob, quantity, couponCode, bookingDetails, ticketType }: PurchaseDetails) {
+export async function purchaseTickets({ eventId, userName, userEmail, userPhone, userDob, quantity, couponCode, bookingDetails, ticketType, smsOptIn = false }: PurchaseDetails) {
     const supabase = await createClient()
 
     // 0. Validate Age (Server-Side)
@@ -91,14 +92,10 @@ export async function purchaseTickets({ eventId, userName, userEmail, userPhone,
     // Calculate Price
     let totalPrice = 0
     if (ticketType === 'table_reservation') {
-        // Table Reservation Logic: Price is fixed per table (mock logic) or passed?
-        // Ideally should match event.table_price
-        // For now, trust the fee associated with event or passed logic? 
-        // Better: use event.table_price
-        totalPrice = (event.table_price || 50) * quantity // quantity usually 1 for table
+        totalPrice = Number(event.table_price ?? 0) * quantity
     } else {
         // Standard Ticket
-        totalPrice = event.ticket_price * quantity
+        totalPrice = Number(event.ticket_price ?? 0) * quantity
     }
 
     const isFree = totalPrice === 0
@@ -120,7 +117,7 @@ export async function purchaseTickets({ eventId, userName, userEmail, userPhone,
                 status: 'free',
                 payment_intent_id: null,
                 coupon_code: couponCode || null,
-                booking_details: bookingDetails || null, // NEW
+                booking_details: { ...(bookingDetails || {}), sms_opt_in: Boolean(smsOptIn) }, // NEW
                 ticket_type: ticketType || 'standard_ticket', // NEW
                 booking_ref: bookingRef
             })
@@ -130,29 +127,66 @@ export async function purchaseTickets({ eventId, userName, userEmail, userPhone,
             return { success: false, error: `Failed to process RSVP: ${insertError.message}` }
         }
 
+        // If Free Table Reservation, sync with event_bookings & reservations so table is marked taken
+        if (ticketType === 'table_reservation' && bookingDetails?.tableId) {
+            const { error: bookingError } = await supabase
+                .from('event_bookings')
+                .insert({
+                    event_id: eventId,
+                    table_id: bookingDetails.tableId,
+                    customer_name: userName,
+                    customer_email: userEmail,
+                    guest_phone: userPhone,
+                    guest_dob: userDob,
+                    status: 'confirmed'
+                })
+            if (bookingError) {
+                console.error('Free Table Booking Sync Error:', bookingError)
+            }
+
+            const { error: resError } = await supabase
+                .from('reservations')
+                .insert({
+                    full_name: userName,
+                    email: userEmail,
+                    phone: userPhone,
+                    guests: quantity.toString(),
+                    date: (event.date || new Date().toISOString()).slice(0, 10),
+                    status: 'confirmed',
+                    special_requests: `Free Table Reservation (${bookingRef}) - Table: ${bookingDetails.tableName || bookingDetails.tableId} | SMS Opt-In: ${smsOptIn ? 'Yes' : 'No'}`
+                })
+            if (resError) {
+                console.error('Free Table Reservation Sync Error:', resError)
+            }
+        }
+
+        const isTableRes = ticketType === 'table_reservation'
+        const tableDisplay = bookingDetails?.tableName || bookingDetails?.tableSelection || 'VIP Section'
+
         await sendOrderConfirmation(userEmail, {
             eventName: event.title,
             date: event.date || new Date().toISOString(),
-            ticketType: 'General Admission / Free RSVP',
+            ticketType: isTableRes ? 'table_reservation' : 'General Admission / Free RSVP',
             quantity: quantity,
             totalAmount: '0.00',
             name: userName,
-            tableSelection: 'N/A',
+            tableSelection: isTableRes ? tableDisplay : 'N/A',
             bookingRef: bookingRef
         });
 
         await sendAdminBookingNotification({
             eventName: event.title,
             date: event.date || new Date().toISOString(),
-            ticketType: 'Free RSVP',
+            ticketType: isTableRes ? `Free Table Reservation (${tableDisplay})` : 'Free RSVP',
             quantity: quantity,
             totalAmount: '0.00',
             name: userName,
             email: userEmail,
+            tableSelection: isTableRes ? tableDisplay : undefined,
             bookingRef: bookingRef
         });
 
-        return { success: true, message: 'RSVP Confirmed!' }
+        return { success: true, message: isTableRes ? 'Table Reserved!' : 'RSVP Confirmed!' }
     }
 
     // 3. Handle Paid Tickets (Mock)
@@ -174,7 +208,7 @@ export async function purchaseTickets({ eventId, userName, userEmail, userPhone,
             status: 'paid', // Mocking instant success
             payment_intent_id: 'mock_pi_' + Date.now(),
             coupon_code: couponCode || null,
-            booking_details: bookingDetails || null, // NEW
+            booking_details: { ...(bookingDetails || {}), sms_opt_in: Boolean(smsOptIn) }, // NEW
             ticket_type: ticketType || 'standard_ticket', // NEW
             booking_ref: bookingRef
         })
@@ -220,7 +254,8 @@ export async function finalizeTicketPurchase(paymentIntentId: string) {
         }
 
         // 3. Extract metadata
-        const { eventId, userName, userEmail, userPhone, quantity, ticketType, guestName, guestEmail, dob, tableSelection, tableId } = paymentIntent.metadata || {};
+        const { eventId, userName, userEmail, userPhone, quantity, ticketType, guestName, guestEmail, dob, tableSelection, tableId, smsOptIn } = paymentIntent.metadata || {};
+        const smsOptedIn = smsOptIn === 'true';
 
         const finalName = guestName || userName;
         const finalEmail = guestEmail || userEmail;
@@ -278,7 +313,7 @@ export async function finalizeTicketPurchase(paymentIntentId: string) {
                 payment_intent_id: paymentIntentId,
                 ticket_type: ticketType || 'standard_ticket',
                 guest_dob: dob || null,
-                booking_details: tableSelection ? { tableSelection } : null,
+                booking_details: { ...(tableSelection ? { tableSelection } : {}), sms_opt_in: smsOptedIn },
                 booking_ref: bookingRef
             });
 
@@ -298,7 +333,7 @@ export async function finalizeTicketPurchase(paymentIntentId: string) {
                     guests: quantity.toString(),
                     date: new Date().toISOString().split('T')[0], // Default to today/booking date since event date isn't easily avail in metadata
                     status: 'confirmed',
-                    special_requests: `Paid via Stripe (${paymentIntentId}) - Verified Client-Side. Table: ${tableSelection || 'N/A'}`
+                    special_requests: `Paid via Stripe (${paymentIntentId}) - Verified Client-Side. Table: ${tableSelection || 'N/A'} | SMS Opt-In: ${smsOptedIn ? 'Yes' : 'No'}`
                 });
 
             // 4.6 Sync with event_bookings (CRITICAL for availability check)

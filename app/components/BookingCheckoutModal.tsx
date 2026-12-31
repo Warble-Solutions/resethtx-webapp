@@ -34,6 +34,7 @@ interface BookingCheckoutModalProps {
     customerName?: string
     customerEmail?: string
     customerPhone?: string
+    smsOptIn?: boolean
 }
 
 export default function BookingCheckoutModal({
@@ -47,12 +48,13 @@ export default function BookingCheckoutModal({
     error,
     guestDob,
     discountPercent = 0,
-    bookingFee = 50,
+    bookingFee = 100,
     children,
     clientSecret: propClientSecret,
     customerName,
     customerEmail,
-    customerPhone
+    customerPhone,
+    smsOptIn = false
 }: BookingCheckoutModalProps) {
     const [hasAgreed, setHasAgreed] = useState(false)
     const [internalClientSecret, setInternalClientSecret] = useState<string | null>(null)
@@ -144,8 +146,8 @@ export default function BookingCheckoutModal({
                                     </>
                                 ) : (
                                     <>
-                                        <p className="text-[#D4AF37] font-bold text-xl">${bookingFee.toFixed(2)}</p>
-                                        <p className="text-xs text-slate-500 uppercase font-bold">Res. Fee</p>
+                                        <p className="text-[#D4AF37] font-bold text-xl">{bookingFee <= 0 ? 'FREE' : `$${bookingFee.toFixed(2)}`}</p>
+                                        <p className="text-xs text-slate-500 uppercase font-bold">{bookingFee <= 0 ? '1 Bottle Minimum' : 'Res. Fee'}</p>
                                     </>
                                 )}
                             </div>
@@ -229,7 +231,7 @@ export default function BookingCheckoutModal({
                                     disabled={loadingPayment || isProcessing || !hasAgreed}
                                     className="flex-[2] bg-[#D4AF37] hover:bg-white text-black font-bold py-4 rounded-lg uppercase tracking-widest text-xs shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    {loadingPayment ? 'Initializing...' : (finalPrice > 0 ? 'Next: Payment Details' : 'Confirm Bookings')}
+                                    {loadingPayment ? 'Initializing...' : (finalPrice > 0 ? 'Next: Payment Details' : 'Confirm Reservation')}
                                 </button>
                             </div>
                         </form>
@@ -248,7 +250,8 @@ export default function BookingCheckoutModal({
                                     userPhone: customerPhone || "",
                                     // Add guestName/guestEmail for consistency with Webhook/CheckoutAPI expectations
                                     guestName: customerName || "",
-                                    guestEmail: customerEmail || ""
+                                    guestEmail: customerEmail || "",
+                                    smsOptIn: smsOptIn ? "true" : "false"
                                 }}
                             // Note: We need to pass the REAL user data here. 
                             // Since we can't access `children` state, we rely on the `onInitiatePayment` to update the PaymentIntent on the SERVER side 

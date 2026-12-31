@@ -49,7 +49,7 @@ export async function GET() {
         .from('menu_items')
         .select('name, description, price, category, subcategory')
         .eq('is_available', true)
-        .eq('category', 'Bar Bites')
+        .or('category.eq.Bar Bites,and(category.eq.Happy Hour,subcategory.eq.Food Specials)')
         .order('name', { ascending: true }),
       supabase
         .from('events')

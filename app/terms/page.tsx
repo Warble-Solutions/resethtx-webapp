@@ -75,7 +75,7 @@ export default function TermsPage() {
           <section id="sms-terms">
             <h2 className="text-xl font-bold text-white mb-3">5. SMS Terms</h2>
             <p>
-              Reset HTX (RESET BAR LLC) sends text messages to guests who text us first or give their number when booking. Messages include replies to your questions, booking confirmations, payment links, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe and HELP for help. Carriers are not liable for delayed or undelivered messages. See our Privacy Policy at{' '}
+              Reset HTX (RESET BAR LLC) sends text messages to guests who text us first or tick the text opt-in box on our website. Texts are optional and not required to book or use our services. Messages include replies to your questions, booking confirmations, payment links, and event reminders. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe and HELP for help. Carriers are not liable for delayed or undelivered messages. See our Privacy Policy at{' '}
               <Link href="/privacy" className="text-[#D4AF37] hover:underline">
                 resethtx.com/privacy
               </Link>

@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { purchaseTickets } from '@/app/actions/checkout'
 import { formatEventTime } from '../utils/format'
 import { useReservation } from '../context/ReservationContext'
+import SmsOptInCheckbox from './SmsOptInCheckbox'
 
 interface Event {
     id: string
@@ -51,6 +52,7 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
     const [userDob, setUserDob] = useState('')
     const [ticketQty, setTicketQty] = useState(1)
     const [couponCode, setCouponCode] = useState('')
+    const [smsOptIn, setSmsOptIn] = useState(false)
     const [hasAgreed, setHasAgreed] = useState(false)
 
     // Reset view when modal opens
@@ -65,6 +67,7 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
             setUserDob('')
             setTicketQty(1)
             setCouponCode('')
+            setSmsOptIn(false)
             setHasAgreed(false)
         }
     }, [isOpen, event, events])
@@ -103,7 +106,8 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
                 userPhone,
                 userDob,
                 quantity: ticketQty,
-                couponCode
+                couponCode,
+                smsOptIn
             })
 
             if (result.success) {
@@ -167,9 +171,9 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
 
     // Renders the single event details card (reused for list)
     const renderEventDetails = (ev: Event) => (
-        <div key={ev.id} className="flex flex-col md:flex-row items-stretch min-h-0 bg-[#0a0a0a] shrink-0 border-b border-white/10 last:border-b-0 pb-12 md:pb-0">
+        <div key={ev.id} className="flex flex-col md:flex-row items-stretch min-h-0 bg-[#0a0a0a] shrink-0 border-b border-white/10 last:border-b-0">
             {/* Image */}
-            <div className="w-full md:w-1/2 relative aspect-square md:aspect-auto md:min-h-[500px]">
+            <div className="w-full md:w-1/2 relative aspect-square md:aspect-auto md:min-h-[440px]">
                 {ev.image_url ? (
                     <Image
                         src={ev.image_url}
@@ -184,59 +188,57 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
             </div>
 
             {/* Info */}
-            <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center bg-[#0a0a0a] relative">
+            <div className="w-full md:w-1/2 p-6 sm:p-8 md:p-10 flex flex-col justify-center bg-[#0a0a0a] relative">
                 <div className="mb-2">
                     <span className="inline-block px-3 py-1 bg-[#D4AF37]/10 text-[#D4AF37] text-[10px] font-bold uppercase tracking-widest rounded-full border border-[#D4AF37]/20">
                         Event Details
                     </span>
                 </div>
 
-                <h2 className="text-4xl md:text-5xl font-heading font-bold text-white mb-2 leading-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-3 leading-tight pr-8">
                     {ev.title}
                 </h2>
 
                 {/* Category Badge */}
                 {ev.category && (
-                    <span className="inline-block px-4 py-1 mb-6 text-xs font-bold tracking-widest text-[#000000] rounded-full bg-[#D4AF37] uppercase w-fit border-none">
+                    <span className="inline-block px-3.5 py-1 mb-4 text-xs font-bold tracking-widest text-[#000000] rounded-full bg-[#D4AF37] uppercase w-fit border-none">
                         {ev.category}
                     </span>
                 )}
 
-                <div className="flex flex-col gap-2 text-slate-300 mb-8 font-sans">
-                    <div className="flex items-center gap-2"><span className="text-[#D4AF37]">🗓</span><span className="text-lg">{formatDate(ev.date)}</span></div>
-                    <div className="flex items-center gap-2"><span className="text-[#D4AF37]">⏰</span><span className="text-lg">
+                <div className="flex flex-col gap-1.5 text-slate-300 mb-5 font-sans">
+                    <div className="flex items-center gap-2"><span className="text-[#D4AF37]">🗓</span><span className="text-base">{formatDate(ev.date)}</span></div>
+                    <div className="flex items-center gap-2"><span className="text-[#D4AF37]">⏰</span><span className="text-base">
                         {formatEventTime(ev.time, ev.end_time)}
                     </span></div>
                 </div>
 
-                <p className="text-slate-400 leading-relaxed mb-10 max-w-md">
+                <p className="text-slate-400 text-sm sm:text-base leading-relaxed mb-6 max-w-md">
                     {ev.description || "Live DJs, kitchen plates, VIP tables, and rooftop views at Reset HTX in Midtown Houston."}
                 </p>
 
                 {/* Grid of buttons */}
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-3">
                     {isEventEnded(ev.date, ev.time) ? (
-                        <button disabled className="w-full md:w-auto bg-slate-800 text-slate-500 font-bold py-4 px-8 rounded-full uppercase tracking-widest text-sm cursor-not-allowed border border-white/5">EVENT ENDED</button>
+                        <button disabled className="w-full md:w-auto bg-slate-800 text-slate-500 font-bold py-3.5 px-7 rounded-full uppercase tracking-widest text-sm cursor-not-allowed border border-white/5">EVENT ENDED</button>
                     ) : ev.is_sold_out ? (
-                        <button disabled className="w-full md:w-auto bg-red-950/50 text-red-500 font-bold py-4 px-8 rounded-full uppercase tracking-widest text-sm cursor-not-allowed border border-red-900/50 shadow-inner">SOLD OUT</button>
+                        <button disabled className="w-full md:w-auto bg-red-950/50 text-red-500 font-bold py-3.5 px-7 rounded-full uppercase tracking-widest text-sm cursor-not-allowed border border-red-900/50 shadow-inner">SOLD OUT</button>
                     ) : ev.is_external_event && ev.external_url ? (
-                        <button onClick={() => window.open(ev.external_url, '_blank')} className="w-full md:w-auto bg-[#D4AF37] hover:bg-white text-black font-bold py-4 px-8 rounded-full transition-all hover:scale-105 uppercase tracking-widest text-sm">GET TICKETS</button>
+                        <button onClick={() => window.open(ev.external_url, '_blank')} className="w-full md:w-auto bg-[#D4AF37] hover:bg-white text-black font-bold py-3.5 px-7 rounded-full transition-all hover:scale-[1.02] uppercase tracking-widest text-sm cursor-pointer">GET TICKETS</button>
                     ) : (
                         <>
                             {(ev.ticket_price === 0 || ev.ticket_price === undefined) ? (
-                                <button onClick={() => { setBookingEvent(ev); setView('rsvp'); }} className="w-full md:w-auto bg-[#D4AF37] hover:bg-white text-black font-bold py-4 px-8 rounded-full transition-all hover:scale-105 uppercase tracking-widest text-sm">RSVP FOR FREE</button>
+                                <button onClick={() => { setBookingEvent(ev); setView('rsvp'); }} className="w-full md:w-auto bg-[#D4AF37] hover:bg-white text-black font-bold py-3.5 px-7 rounded-full transition-all hover:scale-[1.02] uppercase tracking-widest text-sm cursor-pointer">RSVP FOR FREE</button>
                             ) : (
-                                <button onClick={() => { setBookingEvent(ev); setView('purchase'); }} className="w-full md:w-auto bg-[#D4AF37] hover:bg-white text-black font-bold py-4 px-8 rounded-full transition-all hover:scale-105 uppercase tracking-widest text-sm">GET TICKETS (${ev.ticket_price})</button>
+                                <button onClick={() => { setBookingEvent(ev); setView('purchase'); }} className="w-full md:w-auto bg-[#D4AF37] hover:bg-white text-black font-bold py-3.5 px-7 rounded-full transition-all hover:scale-[1.02] uppercase tracking-widest text-sm cursor-pointer">GET TICKETS (${ev.ticket_price})</button>
                             )}
 
-                            {((ev.table_price || 0) > 0) && (
-                                <button
-                                    onClick={() => { onClose(); openReservation({ eventId: ev.id, tableFee: ev.table_price }); }}
-                                    className="w-full md:w-auto bg-transparent border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black font-bold py-4 px-8 rounded-full transition-all hover:scale-105 uppercase tracking-widest text-sm"
-                                >
-                                    Reserve Table (${ev.table_price})
-                                </button>
-                            )}
+                            <button
+                                onClick={() => { onClose(); openReservation({ eventId: ev.id, tableFee: Number(ev.table_price ?? 0) }); }}
+                                className="w-full md:w-auto bg-transparent border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black font-bold py-3.5 px-7 rounded-full transition-all hover:scale-[1.02] uppercase tracking-widest text-sm cursor-pointer"
+                            >
+                                {Number(ev.table_price ?? 0) > 0 ? `Reserve Table ($${ev.table_price})` : 'Reserve Table (Free)'}
+                            </button>
                         </>
                     )}
                 </div>
@@ -252,7 +254,7 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
                 onClick={onClose}
             />
 
-            <div className="relative z-10 w-full max-w-5xl bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl flex flex-col h-[90vh] md:h-auto md:max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+            <div role="dialog" aria-modal="true" aria-label="Event details" className="relative z-10 w-full max-w-5xl bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-300">
                 {/* Watermark */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none opacity-[0.03]">
                     <Image src="/logos/r_logo.png" alt="Reset HTX Emblem" width={400} height={400} className="w-[80%] h-auto mx-auto" />
@@ -262,21 +264,22 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
                     {bookingEvent && (
                         <button
                             onClick={handleBack}
-                            className="h-10 px-4 rounded-full bg-black/50 hover:bg-white text-white hover:text-black flex items-center justify-center transition-colors border border-white/10 text-xs font-bold uppercase tracking-wider"
+                            className="h-10 px-4 rounded-full bg-black/50 hover:bg-white text-white hover:text-black flex items-center justify-center transition-colors border border-white/10 text-xs font-bold uppercase tracking-wider cursor-pointer"
                         >
                             Back
                         </button>
                     )}
                     <button
                         onClick={onClose}
-                        className="w-10 h-10 rounded-full bg-black/50 hover:bg-white text-white hover:text-black flex items-center justify-center transition-colors border border-white/10"
+                        aria-label="Close event modal"
+                        className="w-10 h-10 rounded-full bg-black/50 hover:bg-white text-white hover:text-black flex items-center justify-center transition-colors border border-white/10 cursor-pointer"
                     >
                         ✕
                     </button>
                 </div>
 
                 {/* MAIN CONTENT AREA */}
-                <div className="flex-1 overflow-y-auto relative z-10">
+                <div className="flex-1 min-h-0 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden relative z-10">
 
                     {/* DETAILS VIEW (LIST or SINGLE) */}
                     {!bookingEvent && (
@@ -288,19 +291,19 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
 
                     {/* FORM VIEWS (RSVP/PURCHASE) for specific event */}
                     {bookingEvent && (view === 'rsvp' || view === 'purchase') && (
-                        <div className="flex flex-col h-full min-h-0 bg-[#0a0a0a] p-8 md:p-12 items-center justify-center">
+                        <div className="flex flex-col h-full min-h-0 bg-[#0a0a0a] p-6 md:p-8 items-center justify-center">
 
-                            <div className="max-w-md w-full bg-[#111] border border-white/10 p-8 rounded-2xl shadow-xl">
+                            <div className="max-w-md w-full bg-[#111] border border-white/10 p-6 md:p-7 rounded-2xl shadow-xl">
                                 {purchaseState ? (
                                     <div className="text-center py-10 animate-in fade-in zoom-in">
                                         <div className="w-16 h-16 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">✓</div>
                                         <h3 className="text-2xl font-heading text-white mb-2">{purchaseState.message}</h3>
                                         <p className="text-slate-400 text-sm mb-6">Check your email for confirmation details.</p>
-                                        <button onClick={onClose} className="bg-white text-black font-bold py-3 px-8 rounded-full w-full uppercase tracking-widest">Close</button>
+                                        <button onClick={onClose} className="bg-white text-black font-bold py-3 px-8 rounded-full w-full uppercase tracking-widest cursor-pointer">Close</button>
                                     </div>
                                 ) : (
-                                    <form onSubmit={handleTicketSubmit} className="flex flex-col gap-6">
-                                        <div className="text-center mb-4">
+                                    <form onSubmit={handleTicketSubmit} className="flex flex-col gap-4">
+                                        <div className="text-center mb-2">
                                             <h3 className="text-2xl font-heading text-white uppercase tracking-wider">
                                                 {view === 'rsvp' ? 'Free List RSVP' : 'Purchase Tickets'}
                                             </h3>
@@ -339,9 +342,12 @@ export default function EventModal({ isOpen, onClose, event, events }: EventModa
                                                     <input required type="date" max={new Date(new Date().setFullYear(new Date().getFullYear() - 21)).toISOString().split('T')[0]} value={userDob} onChange={e => setUserDob(e.target.value)} className="w-full bg-[#050505] border border-white/10 text-white rounded-lg p-3 focus:border-[#D4AF37] outline-none [color-scheme:dark]" />
                                                 </div>
                                             </div>
-                                            <p className="text-xs text-zinc-400 leading-relaxed">
-                                                By providing your phone number, you agree to receive booking-related texts from Reset HTX. Msg &amp; data rates may apply. Reply STOP to opt out.
-                                            </p>
+                                            <SmsOptInCheckbox
+                                                id="event-modal-sms-opt-in"
+                                                checked={smsOptIn}
+                                                onChange={setSmsOptIn}
+                                                className="pt-1"
+                                            />
                                         </div>
 
                                         <div className="mb-4">

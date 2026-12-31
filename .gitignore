@@ -55,6 +55,9 @@ _image_backup/
 scripts/.sent_emails.json
 scripts/resend-*.mjs
 scripts/build-cpanel.ps1
+scripts/run-emails-auto*
+scripts/email-auto.log
+scripts/.email-auto*
 
 # Google service account key
 *.json

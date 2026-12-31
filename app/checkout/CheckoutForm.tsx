@@ -9,6 +9,7 @@ import {
 
 // ... imports
 import { updatePaymentIntent } from '@/app/actions/checkout';
+import SmsOptInCheckbox from '@/app/components/SmsOptInCheckbox';
 
 export default function CheckoutForm({ clientSecret }: { clientSecret: string }) {
     const stripe = useStripe();
@@ -21,6 +22,7 @@ export default function CheckoutForm({ clientSecret }: { clientSecret: string })
     const [name, setName] = useState('');
     const [email, setEmail] = useState('');
     const [phone, setPhone] = useState('');
+    const [smsOptIn, setSmsOptIn] = useState(false);
 
     const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
@@ -39,6 +41,7 @@ export default function CheckoutForm({ clientSecret }: { clientSecret: string })
             userName: name, // Fallback
             userEmail: email, // Fallback
             userPhone: phone,
+            smsOptIn: smsOptIn ? 'true' : 'false',
             // Assuming quantity/eventId were set during creation, or we can add them here if passed as props
         });
 
@@ -93,9 +96,12 @@ export default function CheckoutForm({ clientSecret }: { clientSecret: string })
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full bg-slate-800 border border-slate-700 rounded p-2 text-white"
                 />
-                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
-                    By providing your phone number, you agree to receive booking-related texts from Reset HTX. Msg &amp; data rates may apply. Reply STOP to opt out.
-                </p>
+                <SmsOptInCheckbox
+                    id="checkout-sms-opt-in"
+                    checked={smsOptIn}
+                    onChange={setSmsOptIn}
+                    className="mt-3"
+                />
             </div>
 
             <PaymentElement />

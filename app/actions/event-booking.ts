@@ -15,6 +15,12 @@ interface Table {
     y?: number
 }
 
+function isTableTopSeat(table: { category?: string | null; name?: string | null }) {
+    const cat = (table.category || '').trim().toLowerCase()
+    const name = (table.name || '').trim().toLowerCase()
+    return cat === 'table top' || name.startsWith('table top')
+}
+
 export async function getEventTables(eventId: string) {
     const supabase = await createClient()
 
@@ -36,16 +42,18 @@ export async function getEventTables(eventId: string) {
 
         const bookedTableIds = new Set(bookings.map(b => b.table_id))
 
-        const tablesWithStatus: Table[] = tables.map((table: any) => ({
-            id: table.id,
-            name: table.name || `Table ${table.id.slice(0, 4)}`,
-            capacity: table.capacity || 2,
-            price: 100, // Hardcoded default price as requested/assumed since column might depend on event settings or be missing
-            category: table.category || 'Standard',
-            isBooked: bookedTableIds.has(table.id),
-            x: table.x,
-            y: table.y
-        }))
+        const tablesWithStatus: Table[] = tables
+            .filter((table: any) => !isTableTopSeat(table))
+            .map((table: any) => ({
+                id: table.id,
+                name: table.name || `Table ${table.id.slice(0, 4)}`,
+                capacity: table.capacity || 2,
+                price: 100,
+                category: table.category || 'Standard',
+                isBooked: bookedTableIds.has(table.id),
+                x: table.x,
+                y: table.y
+            }))
 
         return { success: true, tables: tablesWithStatus }
 
@@ -150,7 +158,7 @@ export async function getEventForDate(date: string) {
 
         const { data, error } = await supabase
             .from('events')
-            .select('id, date')
+            .select('id, date, title, table_price')
             .gte('date', startOfDay)
             .lte('date', endOfDay)
             .limit(1)
@@ -174,7 +182,7 @@ export async function getNextEvent() {
     try {
         const { data: events, error } = await supabase
             .from('events')
-            .select('id, date, title')
+            .select('id, date, title, table_price')
             .gte('date', new Date().toISOString())
             .order('date', { ascending: true })
             .limit(1)
@@ -198,7 +206,7 @@ export async function getEventById(eventId: string) {
     try {
         const { data: event, error } = await supabase
             .from('events')
-            .select('id, date, title')
+            .select('id, date, title, table_price')
             .eq('id', eventId)
             .single()
 
@@ -239,28 +247,22 @@ export async function getTakenTables(eventId: string) {
             .select('booking_details')
             .eq('event_id', eventId)
             .in('ticket_type', ['table', 'table_reservation'])
-            .eq('status', 'paid')
+            .in('status', ['paid', 'free'])
 
         if (error) throw error
-
-        // Extract table info. 
-        // booking_details format from checkout: { tableSelection: "VIP Table (123-abc)" }
-        // We need to return a list that the frontend can match against.
-        // Frontend has 'tables' with 'id' and 'name'.
-        // best to match by ID if possible.
-        // The tableSelection string is "Name (ID)".
 
         const takenIdentifiers: string[] = []
 
         data?.forEach((row: any) => {
             const details = row.booking_details
+            if (details?.tableId) {
+                takenIdentifiers.push(String(details.tableId))
+            }
             if (details && details.tableSelection) {
-                // Parse "Name (ID)" -> Extract ID
-                const match = details.tableSelection.match(/\(([^)]+)\)$/) // Match content inside last parenthesis
+                const match = details.tableSelection.match(/\(([^)]+)\)$/)
                 if (match && match[1]) {
                     takenIdentifiers.push(match[1])
                 } else {
-                    // Fallback: push full string in case we match by name?
                     takenIdentifiers.push(details.tableSelection)
                 }
             }

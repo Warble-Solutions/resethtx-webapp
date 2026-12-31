@@ -2,66 +2,84 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Plus, Minus } from 'lucide-react'
+import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react'
 import { HOMEPAGE_FAQS } from '@/lib/schemas'
 
 export default function HomeFAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
-    <section className="py-24 bg-black border-t border-white/5">
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-          <div>
-            <p className="text-[#D4AF37] text-xs font-bold tracking-[0.3em] uppercase mb-3">
-              Before You Head Over
-            </p>
-            <h2 className="font-heading text-3xl md:text-5xl font-bold text-white uppercase tracking-tight">
-              Quick <span className="text-[#D4AF37]">Answers</span>
-            </h2>
+    <section className="py-28 bg-[#050505] border-t border-white/10 relative overflow-hidden">
+      {/* Ambient Gold Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[#D4AF37]/5 blur-[160px] rounded-full pointer-events-none" />
+
+      <div className="max-w-4xl mx-auto px-6 relative z-10">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-[10px] tracking-[0.3em] uppercase font-bold mb-4">
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>CHAPTER {'//'} 07 · GOOD TO KNOW</span>
           </div>
-          <Link
-            href="/faq"
-            className="text-xs font-bold uppercase tracking-widest text-[#D4AF37] hover:text-white transition-colors"
-          >
-            See All FAQs -&gt;
-          </Link>
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white mb-4">
+            Quick <span className="gold-gradient-text">Answers</span>
+          </h2>
+          <p className="text-slate-400 font-sans text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed">
+            Hours, dress code, parking, age policy, and how table reservations work before you head over.
+          </p>
         </div>
 
-        <div className="space-y-2">
+        {/* Accordion List */}
+        <div className="space-y-4">
           {HOMEPAGE_FAQS.map((faq, index) => {
             const isOpen = openIndex === index
             return (
-              <div key={faq.question} className="border-b border-zinc-800 faq-item">
+              <div
+                key={faq.question}
+                className={`glass-obsidian rounded-2xl border transition-all duration-300 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.6)] faq-item ${
+                  isOpen
+                    ? 'border-[#D4AF37]/60 shadow-[0_4px_30px_rgba(212,175,55,0.1)]'
+                    : 'border-white/10 hover:border-white/20'
+                }`}
+              >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="w-full text-left p-6 sm:p-7 flex items-center justify-between gap-4 transition-colors cursor-pointer"
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between py-5 text-left focus:outline-none group cursor-pointer"
                 >
-                  <h3 className="text-base md:text-lg font-bold text-zinc-200 group-hover:text-[#D4AF37] transition-colors pr-8">
+                  <span className="font-heading text-base sm:text-lg lg:text-xl font-bold text-white tracking-wide">
                     {faq.question}
-                  </h3>
-                  <span className="shrink-0">
-                    {isOpen ? (
-                      <Minus className="w-5 h-5 text-[#D4AF37]" />
-                    ) : (
-                      <Plus className="w-5 h-5 text-zinc-500 group-hover:text-[#D4AF37] transition-colors" />
-                    )}
                   </span>
+                  <div
+                    className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                      isOpen
+                        ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#D4AF37] rotate-180'
+                        : 'border-white/15 text-slate-400'
+                    }`}
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </div>
                 </button>
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                  }`}
-                >
-                  <p className="pb-6 text-slate-400 text-sm md:text-base leading-relaxed">
+
+                {isOpen && (
+                  <div className="px-6 sm:px-7 pb-6 pt-4 text-slate-300 text-sm sm:text-base leading-relaxed font-sans font-light border-t border-white/5">
                     {faq.answer}
-                  </p>
-                </div>
+                  </div>
+                )}
               </div>
             )
           })}
+        </div>
+
+        {/* Link to Full FAQ */}
+        <div className="mt-14 text-center">
+          <Link
+            href="/faq"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#D4AF37] hover:text-white uppercase tracking-[0.25em] transition-colors group px-6 py-3 rounded-full border border-[#D4AF37]/30 hover:border-[#D4AF37] hover:bg-[#D4AF37]/10"
+          >
+            <span>See All FAQs &amp; Guest Guidelines</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </div>
     </section>

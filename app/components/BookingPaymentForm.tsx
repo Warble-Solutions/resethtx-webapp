@@ -14,6 +14,7 @@ interface BookingPaymentFormProps {
         userPhone: string;
         guestName?: string;
         guestEmail?: string;
+        smsOptIn?: string;
     };
 }
 

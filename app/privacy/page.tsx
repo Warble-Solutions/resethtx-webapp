@@ -53,7 +53,7 @@ export default function PrivacyPage() {
           <section id="sms-messaging">
             <h2 className="text-xl font-bold text-white mb-3">4. SMS / Text Messaging</h2>
             <p className="mb-4">
-              When you text Reset HTX or give us your mobile number for a booking, we use it only to reply to your messages and to send booking-related texts (confirmations, payment links, and event-day reminders). Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help.
+              When you text Reset HTX first, or tick the text opt-in box on our website, we use your number only to reply to your messages and to send booking-related texts (confirmations, payment links, and event-day reminders). Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help.
             </p>
             <p className="font-semibold text-white">
               Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes. SMS opt-in data and consent will not be shared with any third parties.

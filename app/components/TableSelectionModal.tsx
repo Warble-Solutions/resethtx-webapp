@@ -73,10 +73,16 @@ export default function TableSelectionModal({ isOpen, onClose, eventId, date, sh
 
     if (!isOpen) return null
 
-    // Strict Sort Order
-    const categoryOrder = ['Lounge', 'Dance Floor', 'Dj Booth', 'Patio', 'Table Top']
+    // Strict Sort Order (Table Tops removed)
+    const categoryOrder = ['Lounge', 'Dance Floor', 'Dj Booth', 'Patio']
 
-    const groupedTables = tables.reduce((acc, table) => {
+    const visibleTables = tables.filter((table) => {
+        const cat = (table.category || '').trim().toLowerCase()
+        const name = (table.name || '').trim().toLowerCase()
+        return cat !== 'table top' && !name.startsWith('table top')
+    })
+
+    const groupedTables = visibleTables.reduce((acc, table) => {
         const cat = table.category || 'Standard'
         if (!acc[cat]) acc[cat] = []
         acc[cat].push(table)
@@ -115,7 +121,7 @@ export default function TableSelectionModal({ isOpen, onClose, eventId, date, sh
                             <div>
                                 <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-1">Reservation Fee Required</h4>
                                 <p className="text-slate-400 text-sm leading-relaxed">
-                                    Table bookings require a reservation fee: <strong className="text-white">$75 for Table Tops</strong> and <strong className="text-white">$100 for all other sections</strong> (Lounge, Dance Floor, DJ Booth, Patio). This fee secures your spot and does not go towards your tab. Additionally, all table reservations carry a <strong className="text-white">VIP section minimum</strong> at the venue.
+                                    Table bookings require a <strong className="text-white">$100 reservation fee</strong> for all sections (Lounge, Dance Floor, DJ Booth, Patio). This fee secures your spot and does not go towards your tab. Additionally, all table reservations carry a <strong className="text-white">VIP section minimum</strong> at the venue.
                                 </p>
                             </div>
                         </div>
@@ -145,8 +151,7 @@ export default function TableSelectionModal({ isOpen, onClose, eventId, date, sh
                                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                                         {groupedTables[category].map(table => {
                                             const isBooked = table.isBooked || takenTableIds.has(table.id)
-                                            const isTableTop = (table.category || '').toLowerCase() === 'table top' || (table.name || '').toLowerCase().startsWith('table top')
-                                            const tableFee = isTableTop ? 75 : 100
+                                            const tableFee = 100
                                             return (
                                                 <button
                                                     key={table.id}

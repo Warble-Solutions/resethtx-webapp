@@ -17,6 +17,9 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL || process.env.SMTP_USER || 'resetht
 export async function submitContactForm(formData: FormData) {
   const supabase = getSupabaseAdmin()
 
+  const smsOptInRaw = formData.get('smsOptIn')
+  const smsOptIn = smsOptInRaw === 'true' || smsOptInRaw === 'on'
+
   const data = {
     first_name: formData.get('firstName') as string,
     last_name: formData.get('lastName') as string,
@@ -32,8 +35,19 @@ export async function submitContactForm(formData: FormData) {
   }
 
   try {
-    // 1. Save to Supabase (best-effort — don't block emails if this fails due to RLS)
-    const { error: dbError } = await supabase.from('contact_messages').insert(data)
+    // 1. Save to Supabase (include sms_opt_in if column exists; fall back cleanly if schema predates column)
+    let { error: dbError } = await supabase
+      .from('contact_messages')
+      .insert({ ...data, sms_opt_in: smsOptIn })
+    if (
+      dbError &&
+      (dbError.code === '42703' ||
+        dbError.code === 'PGRST204' ||
+        dbError.message?.toLowerCase().includes('sms_opt_in'))
+    ) {
+      const retry = await supabase.from('contact_messages').insert(data)
+      dbError = retry.error
+    }
     if (dbError) {
       console.error('DB insert error (non-fatal):', dbError.message)
     } else {
@@ -56,6 +70,7 @@ export async function submitContactForm(formData: FormData) {
       <tr><td style="padding:9px 0;border-bottom:1px solid #eee;color:#888;width:38%;">Name</td><td style="padding:9px 0;border-bottom:1px solid #eee;font-weight:600;">${data.first_name} ${data.last_name}</td></tr>
       <tr><td style="padding:9px 0;border-bottom:1px solid #eee;color:#888;">Email</td><td style="padding:9px 0;border-bottom:1px solid #eee;"><a href="mailto:${data.email}" style="color:#1a73e8;">${data.email}</a></td></tr>
       <tr><td style="padding:9px 0;border-bottom:1px solid #eee;color:#888;">Phone</td><td style="padding:9px 0;border-bottom:1px solid #eee;">${data.phone}</td></tr>
+      <tr><td style="padding:9px 0;border-bottom:1px solid #eee;color:#888;">SMS Opt-In</td><td style="padding:9px 0;border-bottom:1px solid #eee;font-weight:600;">${smsOptIn ? 'Yes (Opted in)' : 'No (Do not text)'}</td></tr>
       <tr><td style="padding:9px 0;border-bottom:1px solid #eee;color:#888;">Date of Birth</td><td style="padding:9px 0;border-bottom:1px solid #eee;">${data.dob}</td></tr>
       <tr><td style="padding:9px 0;border-bottom:1px solid #eee;color:#888;">Inquiry Type</td><td style="padding:9px 0;border-bottom:1px solid #eee;">${data.inquiry_type || 'General'}</td></tr>
       <tr><td style="padding:9px 0;color:#888;vertical-align:top;">Message</td><td style="padding:9px 0;color:#333;">${data.message}</td></tr>

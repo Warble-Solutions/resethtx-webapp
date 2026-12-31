@@ -6,12 +6,8 @@ import { getTransporter } from '@/lib/mail'
 import { stripe } from '@/lib/stripe'
 import { getHoustonToday, isClosedDay } from '@/lib/houston-date'
 
-function calculateTableReservationFee(table?: { category?: string; name?: string } | null): number {
-    if (!table) return 100
-    const cat = (table.category || '').toLowerCase()
-    const name = (table.name || '').toLowerCase()
-    const isTableTop = cat === 'table top' || name.startsWith('table top')
-    return isTableTop ? 75 : 100
+function calculateTableReservationFee(): number {
+    return 100
 }
 
 interface GeneralReservationInput {
@@ -65,10 +61,10 @@ export async function createGeneralReservationIntent({
         return { success: false, error: 'Payment system is not configured. Please contact us directly.' }
     }
 
-    // Calculate fee: $75 for table tops, $100 for everything else
+    // Calculate fee ($100 for all VIP sections)
     let resolvedCategory = tableCategory
     let resolvedName = tableName
-    let fee = calculateTableReservationFee({ category: resolvedCategory, name: resolvedName })
+    let fee = calculateTableReservationFee()
 
     if (tableId) {
         try {
@@ -81,7 +77,7 @@ export async function createGeneralReservationIntent({
             if (tableData) {
                 resolvedCategory = tableData.category || resolvedCategory
                 resolvedName = tableData.name || resolvedName
-                fee = calculateTableReservationFee(tableData)
+                fee = calculateTableReservationFee()
             }
         } catch (e) {
             console.warn('Could not verify table category from DB, using fallback fee:', e)
@@ -146,7 +142,7 @@ export async function finalizeGeneralReservation(paymentIntentId: string): Promi
         const tableId = meta.tableId || null
         const tableName = meta.tableName || null
         const tableCategory = meta.tableCategory || null
-        const fee = meta.fee ? parseInt(meta.fee) : calculateTableReservationFee({ category: tableCategory || undefined, name: tableName || undefined })
+        const fee = meta.fee ? parseInt(meta.fee) : calculateTableReservationFee()
 
         if (!full_name || !email || !date || !time) {
             return { success: false, error: 'Reservation details are incomplete.' }

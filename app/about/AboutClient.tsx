@@ -148,14 +148,7 @@ export default function AboutClient({
   const [lightingMode, setLightingMode] = useState<'sunset' | 'dusk' | 'midnight'>('sunset')
 
   const activeLighting = LIGHTING_PRESETS[lightingMode]
-  const featuredReviews = testimonials
-    .filter(
-      (t) =>
-        !/\b(drinks?|cocktails?|liquors?|spirits?|bottles?|alcohol|tequila|hookah|happy\s+hour|bartenders?|shots?)\b/i.test(
-          t.quote || ''
-        )
-    )
-    .slice(0, 3)
+  const featuredReviews = testimonials.slice(0, 3)
 
   return (
     <div className="min-h-screen bg-[#050505] text-white selection:bg-[#D4AF37] selection:text-black pt-20 sm:pt-24 pb-0 relative overflow-hidden">

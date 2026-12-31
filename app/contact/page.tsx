@@ -190,7 +190,9 @@ export default async function ContactPage() {
                   >
                     (346) 258-5757
                   </a>
-                  . By texting us, you agree to receive replies and booking-related messages. Msg &amp; data rates may apply. Reply STOP to opt out.
+                </span>
+                <span className="block text-sm text-slate-400 leading-relaxed">
+                  Text us for hours, directions, or table availability. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.
                 </span>
               </p>
             </div>

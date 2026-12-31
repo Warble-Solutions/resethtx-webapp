@@ -6,6 +6,7 @@ import { getEventTables, bookTable, getEventForDate, getEventAvailability, getTa
 import { purchaseTickets } from '@/app/actions/checkout' // NEW
 import { validatePromo } from '@/app/actions/promos'
 import BookingCheckoutModal from './BookingCheckoutModal'
+import SmsOptInCheckbox from './SmsOptInCheckbox'
 
 interface Table {
     id: string
@@ -20,10 +21,11 @@ interface Table {
 
 // const BOOKING_FEE = 50 // Removed constant, using prop
 
-export default function EventBookingSystem({ eventId: initialEventId, eventDate: initialEventDate, tableFee = 50 }: { eventId: string, eventDate: string, tableFee?: number }) {
+export default function EventBookingSystem({ eventId: initialEventId, eventDate: initialEventDate, tableFee = 100 }: { eventId: string, eventDate: string, tableFee?: number }) {
     // Current Active Event and Date State
     const [currentEventId, setCurrentEventId] = useState(initialEventId)
     const [selectedDate, setSelectedDate] = useState<Date>(new Date(initialEventDate))
+    const [activeTableFee, setActiveTableFee] = useState<number>(tableFee)
     const [eventLookupError, setEventLookupError] = useState<string | null>(null)
 
     const [tables, setTables] = useState<Table[]>([])
@@ -38,6 +40,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
     const [customerEmail, setCustomerEmail] = useState('')
     const [customerPhone, setCustomerPhone] = useState('')
     const [customerDob, setCustomerDob] = useState('')
+    const [smsOptIn, setSmsOptIn] = useState(false)
     const [promoCode, setPromoCode] = useState('')
     const [isBooking, setIsBooking] = useState(false)
     const [discountApplied, setDiscountApplied] = useState(false)
@@ -98,6 +101,10 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
+    useEffect(() => {
+        setActiveTableFee(tableFee)
+    }, [tableFee])
+
     // Handle Date Change
     const handleDateChange = async (dateStr: string) => {
         // Update input state immediately for UI responsiveness
@@ -120,6 +127,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
 
         if (success && event) {
             setCurrentEventId(event.id)
+            setActiveTableFee(Number((event as { table_price?: number | null }).table_price ?? 0))
             await fetchTables(event.id)
         } else {
             setCurrentEventId('')
@@ -141,6 +149,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
         setPromoCode('')
         setPromoMessage(null)
         setBookingError(null)
+        setSmsOptIn(false)
     }
 
     const handleOpenCheckout = () => {
@@ -189,10 +198,12 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
             quantity: 1, // 1 table
             couponCode: promoCode,
             ticketType: 'table_reservation',
+            smsOptIn,
             bookingDetails: {
                 tableId: selectedTable.id,
                 tableName: selectedTable.name,
-                tableCategory: selectedTable.category
+                tableCategory: selectedTable.category,
+                sms_opt_in: smsOptIn
             }
         })
 
@@ -203,6 +214,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
             setCustomerEmail('')
             setCustomerPhone('')
             setCustomerDob('')
+            setSmsOptIn(false)
             setPromoCode('')
             setDiscountApplied(false)
             setDiscountVal(0)
@@ -266,20 +278,37 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
                         </div>
                         <div>
-                            <p className="text-white font-bold uppercase tracking-wider text-sm mb-1">Reservation Fee Required</p>
-                            <p className="text-slate-400 text-sm leading-relaxed">
-                                Table bookings require a <span className="text-white font-bold">${tableFee} reservation fee</span>. This fee secures your spot and does not go towards your tab. Additionally, all table reservations carry a <span className="text-white font-bold">VIP section minimum</span> at the venue.
-                            </p>
+                            {activeTableFee > 0 ? (
+                                <>
+                                    <p className="text-white font-bold uppercase tracking-wider text-sm mb-1">Reservation Fee Required</p>
+                                    <p className="text-slate-400 text-sm leading-relaxed">
+                                        Table bookings require a <span className="text-white font-bold">${activeTableFee} reservation fee</span>. This fee secures your spot and does not go towards your tab. Additionally, all table reservations carry a <span className="text-white font-bold">VIP section minimum</span> at the venue.
+                                    </p>
+                                </>
+                            ) : (
+                                <>
+                                    <p className="text-white font-bold uppercase tracking-wider text-sm mb-1">Free Table &amp; Section Reservation</p>
+                                    <p className="text-slate-400 text-sm leading-relaxed">
+                                        Section booking is free for this event, with a <span className="text-white font-bold">minimum purchase of 1 bottle</span> required at the venue. Choose an available section below to reserve your spot.
+                                    </p>
+                                </>
+                            )}
                         </div>
                     </div>
                 </div>
 
                 {/* Group tables by category */}
                 {(() => {
-                    // Strict Sort Order
-                    const categoryOrder = ['Lounge', 'Dance Floor', 'Dj Booth', 'Patio', 'Table Top']
+                    // Strict Sort Order (Table Tops removed)
+                    const categoryOrder = ['Lounge', 'Dance Floor', 'Dj Booth', 'Patio']
 
-                    const groupedTables = tables.reduce((acc, table) => {
+                    const visibleTables = tables.filter((table) => {
+                        const cat = (table.category || '').trim().toLowerCase()
+                        const name = (table.name || '').trim().toLowerCase()
+                        return cat !== 'table top' && !name.startsWith('table top')
+                    })
+
+                    const groupedTables = visibleTables.reduce((acc, table) => {
                         const cat = table.category || 'Standard'
                         if (!acc[cat]) acc[cat] = []
                         acc[cat].push(table)
@@ -366,7 +395,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
                                     <span>SOLD OUT</span>
                                 ) : (
                                     <>
-                                        <span>Pay ${tableFee.toFixed(2)} & Book</span>
+                                        <span>{activeTableFee > 0 ? `Pay $${activeTableFee.toFixed(2)} & Book` : 'Reserve Table (Free)'}</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                                     </>
                                 )}
@@ -389,7 +418,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
-                                amount: tableFee, // Use calculated fee if dynamic? For now tableFee
+                                amount: activeTableFee,
                                 eventId: currentEventId,
                                 ticketType: 'table_reservation',
                                 metadata: {
@@ -397,6 +426,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
                                     userEmail: customerEmail,
                                     userPhone: customerPhone,
                                     userDob: customerDob,
+                                    smsOptIn: smsOptIn ? 'true' : 'false',
                                     tableId: selectedTable?.id,
                                     tableName: selectedTable?.name
                                 }
@@ -414,10 +444,11 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
                 error={bookingError}
                 guestDob={customerDob}
                 discountPercent={discountVal}
-                bookingFee={tableFee}
+                bookingFee={activeTableFee}
                 customerName={customerName}
                 customerEmail={customerEmail}
                 customerPhone={customerPhone}
+                smsOptIn={smsOptIn}
             >
                 {/* Injection of Form Fields logic */}
                 <div className="space-y-4">
@@ -470,11 +501,15 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
                                 />
                             </div>
                         </div>
-                        <p className="text-xs text-zinc-400 leading-relaxed">
-                            By providing your phone number, you agree to receive booking-related texts from Reset HTX. Msg &amp; data rates may apply. Reply STOP to opt out.
-                        </p>
+                        <SmsOptInCheckbox
+                            id="table-booking-sms-opt-in"
+                            checked={smsOptIn}
+                            onChange={setSmsOptIn}
+                            className="pt-1"
+                        />
                     </div>
 
+                    {activeTableFee > 0 && (
                     <div className="space-y-2">
                         <label className="text-xs font-bold text-slate-400 uppercase">Promo Code (Optional)</label>
                         <div className="flex gap-2">
@@ -499,6 +534,7 @@ export default function EventBookingSystem({ eventId: initialEventId, eventDate:
                             </p>
                         )}
                     </div>
+                    )}
                 </div>
             </BookingCheckoutModal>
         </div>

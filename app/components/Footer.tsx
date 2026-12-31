@@ -136,7 +136,7 @@ export default async function Footer() {
                 >
                   (346) 258-5757
                 </a>
-                . By texting us, you agree to receive replies and booking-related messages. Msg &amp; data rates may apply. Reply STOP to opt out.
+                . Text us for hours, directions, or table availability. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.
               </p>
             </div>
 

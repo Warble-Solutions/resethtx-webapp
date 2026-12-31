@@ -49,9 +49,12 @@ export async function getApprovedTestimonials() {
             if (!data) return []
         }
 
-        return data || []
-    } catch (err: any) {
-        console.error('Fetch Public Reviews Exception:', err.message || err);
+        const hiddenReviewPattern =
+            /\b(drinks?|cocktails?|liquors?|spirits?|bottles?|alcohol|tequila|mezcal|cognac|vodka|whiskey|scotch|champagne|agave|hookah|happy\s+hour|full\s+bar|open\s+bar|bar\s+tabs?|bartenders?|shots?)\b/i
+
+        return (data || []).filter((item) => !hiddenReviewPattern.test(item.quote || ''))
+    } catch (err: unknown) {
+        console.error('Fetch Public Reviews Exception:', err instanceof Error ? err.message : err);
         return [];
     }
 }

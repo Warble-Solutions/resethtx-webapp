@@ -13,7 +13,7 @@ interface ReservationModalProps {
 }
 
 export default function ReservationModal({ isOpen, onClose, eventId, tableFee }: ReservationModalProps) {
-    const [event, setEvent] = useState<{ id: string, date: string, title: string } | null>(null)
+    const [event, setEvent] = useState<{ id: string, date: string, title: string, table_price?: number | null } | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
@@ -72,7 +72,7 @@ export default function ReservationModal({ isOpen, onClose, eventId, tableFee }:
         }
 
         return () => { document.body.style.overflow = 'unset' }
-    }, [isOpen])
+    }, [isOpen, eventId])
 
     if (!isOpen) return null
 
@@ -128,7 +128,7 @@ export default function ReservationModal({ isOpen, onClose, eventId, tableFee }:
                             <EventBookingSystem
                                 eventId={eventId || event.id}
                                 eventDate={event.date}
-                                tableFee={tableFee || 50} // Default 50 if not passed
+                                tableFee={tableFee ?? Number(event.table_price ?? 100)}
                             />
                         </div>
                     ) : null}

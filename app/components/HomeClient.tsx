@@ -2,16 +2,19 @@
 
 import { useState } from 'react'
 import HeroCarousel from './HeroCarousel'
-import UpcomingEventsSection, { type UpcomingEventItem } from './UpcomingEventsSection'
+import HomeAboutSnippet from './HomeAboutSnippet'
 import EventsCalendar from './EventsCalendar'
+import TheExperienceSection from './TheExperienceSection'
+import RooftopDiningSection from './RooftopDiningSection'
+import WeeklyProgrammingSection from './WeeklyProgrammingSection'
+import VenueShowcaseSection from './VenueShowcaseSection'
+import VipLoungeSection from './VipLoungeSection'
 import TestimonialsSection, { type TestimonialItem } from './TestimonialsSection'
-import SonicLandscapeSection from './SonicLandscapeSection'
+import ReviewsCTA from './ReviewsCTA'
+import HomeFAQSection from './HomeFAQSection'
 import EventModal from './EventModal'
 import ReviewModal from './ReviewModal'
-import ReviewsCTA from './ReviewsCTA'
-import ExclusiveAccess from './ExclusiveAccess'
-import HappyHourSection from './HappyHourSection'
-import HomeFAQSection from './HomeFAQSection'
+import type { UpcomingEventItem } from './UpcomingEventsSection'
 
 interface HomeEventItem extends UpcomingEventItem {
   featured_image_url: string | null
@@ -19,14 +22,17 @@ interface HomeEventItem extends UpcomingEventItem {
   featured_description?: string
   section_name?: string
   ticket_price?: number
+  table_price?: number
   price?: number
+  is_sold_out?: boolean
   is_external_event?: boolean
   external_url?: string
+  [key: string]: unknown
 }
 
 export default function HomeClient({
   featuredEvents,
-  upcomingEvents,
+  upcomingEvents: _upcomingEvents,
   allEvents,
   testimonials,
 }: {
@@ -35,6 +41,7 @@ export default function HomeClient({
   allEvents: HomeEventItem[]
   testimonials: TestimonialItem[]
 }) {
+  void _upcomingEvents
   const [selectedEvents, setSelectedEvents] = useState<HomeEventItem[] | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false)
@@ -50,24 +57,40 @@ export default function HomeClient({
 
   return (
     <main className="min-h-screen bg-black text-white selection:bg-[#D4AF37] selection:text-black">
+      {/* 1. CINEMATIC HERO */}
       <HeroCarousel events={featuredEvents} onEventClick={handleEventClick} />
 
+      {/* 2. ABOUT & VENUE SNAPSHOT */}
+      <HomeAboutSnippet />
+
+      {/* 3. INTERACTIVE EVENTS CALENDAR */}
       <EventsCalendar events={allEvents} onEventClick={handleEventClick} />
 
-      <UpcomingEventsSection events={upcomingEvents} />
+      {/* 4. CHAPTER 02: THE SPACE (GOLDEN HOUR / NIGHTFALL) */}
+      <TheExperienceSection />
 
-      <ExclusiveAccess />
+      {/* 5. ROOFTOP KITCHEN SPREAD */}
+      <RooftopDiningSection />
 
-      <HappyHourSection />
+      {/* 6. CHAPTER 03: WEEKLY LINEUP */}
+      <WeeklyProgrammingSection events={allEvents} onEventClick={handleEventClick} />
 
+      {/* 7. CHAPTER 04: PRIVATE EVENTS & BUYOUTS */}
+      <VenueShowcaseSection />
+
+      {/* 8. CHAPTER 05: VIP SECTIONS */}
+      <VipLoungeSection />
+
+      {/* 9. GUEST TESTIMONIALS */}
       <TestimonialsSection testimonials={testimonials} />
 
-      <SonicLandscapeSection />
-
-      <HomeFAQSection />
-
+      {/* 10. REVIEWS CTA */}
       <ReviewsCTA onOpenReview={() => setIsReviewModalOpen(true)} />
 
+      {/* 11. ESSENTIAL GUEST FAQ */}
+      <HomeFAQSection />
+
+      {/* MODALS */}
       <EventModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
